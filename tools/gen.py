@@ -275,7 +275,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides2.py')
 
 # ---------- Index ----------
 idx_body = f'''
-<p>Free, simple calculators for landlords, contractors and small business owners. No sign-up, no ads, no tracking. Just type your numbers.</p>
+<p>Free, simple calculators for landlords, contractors and small business owners. No sign-up, no ads. Just type your numbers.</p>
 <ul class="tools">
 <li class="card"><h2 style="margin-top:0"><a href="job-price-margin-calculator.html">Contractor Job Price &amp; Margin Calculator</a></h2>Turn materials, labor and overhead into a price that hits your target margin. Includes a markup ↔ margin converter.</li>
 <li class="card"><h2 style="margin-top:0"><a href="rental-cash-flow-calculator.html">Rental Property Cash Flow Calculator</a></h2>Monthly and yearly cash flow after vacancy, expenses and mortgage, plus cap rate and cash-on-cash return.</li>
