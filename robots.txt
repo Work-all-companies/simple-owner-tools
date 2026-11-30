@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://work-all-companies.github.io/simple-owner-tools/sitemap.xml

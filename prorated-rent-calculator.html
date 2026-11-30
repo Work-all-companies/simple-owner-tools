@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prorated Rent Calculator for Move-In &amp; Move-Out (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free prorated rent calculator for landlords and tenants. Enter monthly rent and a move-in or move-out date to get partial-month rent by days in month, 365-day or 360-day methods.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/prorated-rent-calculator.html">
+<meta property="og:title" content="Prorated Rent Calculator for Move-In &amp; Move-Out (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free prorated rent calculator for landlords and tenants. Enter monthly rent and a move-in or move-out date to get partial-month rent by days in month, 365-day or 360-day methods.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/prorated-rent-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate prorated rent?", "acceptedAnswer": {"@type": "Answer", "text": "Find the daily rent, then multiply by the number of days the tenant lives there that month. The most common daily rent is monthly rent divided by the number of days in that month."}}, {"@type": "Question", "name": "Is the move-in day counted?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. The tenant pays for the day they get the keys. This calculator counts both the move-in day and the move-out day as paid days."}}, {"@type": "Question", "name": "Which proration method should a landlord use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the method your lease names. If it does not say, the days-in-the-month method is the most common. Some states or cities set rules, so check local law."}}, {"@type": "Question", "name": "Why does the 365-day method give a different answer?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the same daily rate all year (rent × 12 ÷ 365), so short months like February cost a bit less and 31-day months cost a bit more than the days-in-the-month method."}}, {"@type": "Question", "name": "What about February in a leap year?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator knows leap years. February 2028 has 29 days, so the daily rent with the days-in-month method is rent ÷ 29."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="https://simpleownertools.gumroad.com">Store</a></nav></header>
+<main>
+<h1>Prorated Rent Calculator</h1>
+
+<p>Figure out partial-month rent when a tenant moves in or out mid-month. You see the answer three common ways so you can use the one your lease or local rules call for.</p>
+<div class="card"><form onsubmit="return false"><div class="grid">
+<div><label for="rent">Monthly rent $</label><input id="rent" type="number" inputmode="decimal" step="any" value="1200"></div>
+<div><label for="date">Move-in or move-out date</label><input id="date" type="date" value="2026-09-20"></div>
+<div><label for="mode">This date is the</label><select id="mode"><option value="in">Move-in day (charge from this day to month end)</option><option value="out">Move-out day (charge from the 1st through this day)</option></select></div>
+</div></form></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<div class="card cta"><strong>Keep every rent payment, partial month and late fee in one place.</strong><br>
+<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-starter-bundle">Landlord Starter Bundle</a></div>
+<h2>How to use it</h2>
+<ol><li>Enter the full monthly rent.</li><li>Pick the move-in or move-out date.</li><li>Choose whether it is a move-in (tenant pays from that day to the end of the month) or a move-out (tenant pays from the 1st through that day). Both the move-in and move-out days are counted as days the tenant pays for.</li></ol>
+<h2>The three methods</h2>
+<ul><li><strong>Days in the month:</strong> rent ÷ days in that month × days charged. Most common.</li><li><strong>365-day year:</strong> rent × 12 ÷ 365 × days charged. Same daily rate every month.</li><li><strong>360-day (banker's) year:</strong> rent ÷ 30 × days charged. Treats every month as 30 days.</li></ul>
+<h2>Example</h2>
+<p class="example">Rent $1,200, move-in September 20. September has 30 days, so the tenant pays for 11 days (Sept 20–30). Days-in-month: $1,200 ÷ 30 × 11 = <strong>$440.00</strong>. 365-day: $1,200 × 12 ÷ 365 × 11 = <strong>$433.97</strong>. 360-day: $1,200 ÷ 30 × 11 = <strong>$440.00</strong>.</p>
+<h2>Frequently asked questions</h2><h3>How do I calculate prorated rent?</h3><p>Find the daily rent, then multiply by the number of days the tenant lives there that month. The most common daily rent is monthly rent divided by the number of days in that month.</p><h3>Is the move-in day counted?</h3><p>Usually yes. The tenant pays for the day they get the keys. This calculator counts both the move-in day and the move-out day as paid days.</p><h3>Which proration method should a landlord use?</h3><p>Use the method your lease names. If it does not say, the days-in-the-month method is the most common. Some states or cities set rules, so check local law.</p><h3>Why does the 365-day method give a different answer?</h3><p>It uses the same daily rate all year (rent × 12 ÷ 365), so short months like February cost a bit less and 31-day months cost a bit more than the days-in-the-month method.</p><h3>What about February in a leap year?</h3><p>The calculator knows leap years. February 2028 has 29 days, so the daily rent with the days-in-month method is rent ÷ 29.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies, no tracking. Numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var r=SOT.proratedRent($('rent').value,$('date').value,$('mode').value);
+ if(r.error){$('out').innerHTML='<tr><td class="err">'+r.error+'</td></tr>';return;}
+ $('out').innerHTML='<tr><td>Days in that month</td><td>'+r.daysInMonth+'</td></tr><tr><td>Days charged</td><td>'+r.days+'</td></tr><tr class="big"><td>Days-in-month method</td><td>'+money(r.actual)+'</td></tr><tr><td>365-day year method</td><td>'+money(r.y365)+'</td></tr><tr><td>360-day (banker\'s) method</td><td>'+money(r.y360)+'</td></tr><tr><td>Daily rent (days-in-month)</td><td>'+money(SOT.round2(r.dailyActual))+'</td></tr>';}
+['rent','date','mode'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
+</script>
+</body>
+</html>

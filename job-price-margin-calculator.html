@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Job Price &amp; Margin Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free contractor pricing calculator: enter materials, labor and overhead, pick a target margin, and get the price, profit and markup. Includes a markup to margin converter.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/job-price-margin-calculator.html">
+<meta property="og:title" content="Contractor Job Price &amp; Margin Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free contractor pricing calculator: enter materials, labor and overhead, pick a target margin, and get the price, profit and markup. Includes a markup to margin converter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/job-price-margin-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between markup and margin?", "acceptedAnswer": {"@type": "Answer", "text": "Markup is profit as a percent of your cost. Margin is profit as a percent of the selling price. On a job that costs $1,000 and sells for $1,500, markup is 50% and margin is 33.3%."}}, {"@type": "Question", "name": "How do I price a job for a 30% margin?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your total cost by 0.70. For a 25% margin divide by 0.75, for 40% divide by 0.60. This calculator does it for you."}}, {"@type": "Question", "name": "What should I include in overhead?", "acceptedAnswer": {"@type": "Answer", "text": "Costs that are not tied to one job: insurance, vehicle, fuel, phone, software, office, licenses and your own admin time. Many small contractors use 10% to 20%."}}, {"@type": "Question", "name": "What margin should a contractor charge?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on trade and market, but many small contractors aim for 20% to 40% gross margin after materials, labor and overhead."}}, {"@type": "Question", "name": "How do I convert markup to margin?", "acceptedAnswer": {"@type": "Answer", "text": "Margin = markup ÷ (1 + markup). A 50% markup is a 33.3% margin. Going the other way, markup = margin ÷ (1 − margin)."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="https://simpleownertools.gumroad.com">Store</a></nav></header>
+<main>
+<h1>Contractor Job Price &amp; Margin Calculator</h1>
+
+<p>Type in your costs and the profit margin you want. The calculator gives you the price to charge, your profit in dollars, and the markup that matches your margin.</p>
+<div class="card"><form id="f" onsubmit="return false"><div class="grid">
+<div><label for="materials">Materials $</label><input id="materials" type="number" inputmode="decimal" step="any" value="1200"></div>
+<div><label for="hours">Labor hours</label><input id="hours" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="rate">Labor rate $ per hour <small>(what labor costs you)</small></label><input id="rate" type="number" inputmode="decimal" step="any" value="50"></div>
+<div><label for="other">Other job costs $ <small>(permits, dump fees, subs)</small></label><input id="other" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="overheadPct">Overhead % <small>(added on top of costs)</small></label><input id="overheadPct" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="marginPct">Target margin % <small>(profit as % of price)</small></label><input id="marginPct" type="number" inputmode="decimal" step="any" value="30"></div>
+</div></form></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<div class="card"><h2 style="margin-top:0">Markup ↔ margin converter</h2><div class="grid">
+<div><label for="cvMarkup">Markup %</label><input id="cvMarkup" type="number" inputmode="decimal" step="any" value="50"></div>
+<div><label>Same as margin of</label><p id="cvMarginOut" style="font-weight:700;font-size:1.15rem;margin:8px 0"></p></div>
+<div><label for="cvMargin">Margin %</label><input id="cvMargin" type="number" inputmode="decimal" step="any" value="25"></div>
+<div><label>Same as markup of</label><p id="cvMarkupOut" style="font-weight:700;font-size:1.15rem;margin:8px 0"></p></div>
+</div></div>
+<div class="card cta"><strong>Track every bid and job in one sheet.</strong> The Job &amp; Bid Tracker logs bids, wins, losses and who still owes you.<br>
+<a class="btn" href="https://simpleownertools.gumroad.com/l/job-bid-tracker">Job &amp; Bid Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/contractor-starter-bundle">Contractor Starter Bundle</a></div>
+<h2>How to use it</h2>
+<ol><li>Add up materials for the job.</li><li>Enter labor hours and what an hour of labor costs you (wages plus payroll costs).</li><li>Add other job costs and your overhead percent (insurance, truck, phone, office).</li><li>Enter the margin you want to keep. The price updates as you type.</li></ol>
+<h2>Example</h2>
+<p class="example">Materials $1,200, 10 hours at $50 ($500), overhead 10%. Total cost = $1,700 + $170 = <strong>$1,870</strong>. For a 30% margin, price = $1,870 ÷ (1 − 0.30) = <strong>$2,671.43</strong>. Profit = $801.43, which is a 42.86% markup on cost.</p>
+<h2>Markup vs margin</h2>
+<p>Markup is profit divided by <em>cost</em>. Margin is profit divided by <em>price</em>. A 30% markup only gives you a 23.1% margin, so pricing with markup when you meant margin leaves money on the table.</p>
+<h2>Frequently asked questions</h2><h3>What is the difference between markup and margin?</h3><p>Markup is profit as a percent of your cost. Margin is profit as a percent of the selling price. On a job that costs $1,000 and sells for $1,500, markup is 50% and margin is 33.3%.</p><h3>How do I price a job for a 30% margin?</h3><p>Divide your total cost by 0.70. For a 25% margin divide by 0.75, for 40% divide by 0.60. This calculator does it for you.</p><h3>What should I include in overhead?</h3><p>Costs that are not tied to one job: insurance, vehicle, fuel, phone, software, office, licenses and your own admin time. Many small contractors use 10% to 20%.</p><h3>What margin should a contractor charge?</h3><p>It depends on trade and market, but many small contractors aim for 20% to 40% gross margin after materials, labor and overhead.</p><h3>How do I convert markup to margin?</h3><p>Margin = markup ÷ (1 + markup). A 50% markup is a 33.3% margin. Going the other way, markup = margin ÷ (1 − margin).</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies, no tracking. Numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n){return isFinite(n)?n.toFixed(2)+'%':'—'};
+function run(){
+ var r=SOT.jobPrice({materials:$('materials').value,hours:$('hours').value,rate:$('rate').value,other:$('other').value,overheadPct:$('overheadPct').value,marginPct:$('marginPct').value});
+ if(r.error){$('out').innerHTML='<tr><td class="err">'+r.error+'</td></tr>';return;}
+ $('out').innerHTML='<tr><td>Labor cost</td><td>'+money(r.labor)+'</td></tr><tr><td>Overhead</td><td>'+money(r.overhead)+'</td></tr><tr><td>Total job cost</td><td>'+money(r.cost)+'</td></tr><tr class="big"><td>Price to charge</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Profit</td><td>'+money(r.profit)+'</td></tr><tr><td>Margin (profit ÷ price)</td><td>'+pct(r.marginPct)+'</td></tr><tr><td>Markup (profit ÷ cost)</td><td>'+pct(r.markupPct)+'</td></tr>';
+ $('cvMarginOut').textContent=pct(SOT.marginFromMarkup($('cvMarkup').value))+' margin';
+ $('cvMarkupOut').textContent=pct(SOT.markupFromMargin($('cvMargin').value))+' markup';
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();
+</script>
+</body>
+</html>

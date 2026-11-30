@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property Cash Flow Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free rental property cash flow calculator. Enter rent, vacancy, expenses and mortgage to see monthly and yearly cash flow, cap rate and cash-on-cash return.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/rental-cash-flow-calculator.html">
+<meta property="og:title" content="Rental Property Cash Flow Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free rental property cash flow calculator. Enter rent, vacancy, expenses and mortgage to see monthly and yearly cash flow, cap rate and cash-on-cash return.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/rental-cash-flow-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate rental property cash flow?", "acceptedAnswer": {"@type": "Answer", "text": "Start with rent, subtract vacancy, subtract operating expenses (taxes, insurance, repairs, management, utilities, HOA) to get net operating income, then subtract the mortgage payment. What is left is cash flow."}}, {"@type": "Question", "name": "What is cap rate?", "acceptedAnswer": {"@type": "Answer", "text": "Cap rate is yearly net operating income divided by the purchase price. It ignores the loan, so it lets you compare properties no matter how they are financed."}}, {"@type": "Question", "name": "What is cash-on-cash return?", "acceptedAnswer": {"@type": "Answer", "text": "Cash-on-cash return is yearly cash flow after the mortgage divided by the cash you actually put in: down payment, closing costs and upfront repairs."}}, {"@type": "Question", "name": "What vacancy rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Many landlords use 5% to 8%, which is roughly two to four weeks empty per year. Use your local numbers if you know them."}}, {"@type": "Question", "name": "Does cash flow include principal paydown or appreciation?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator shows cash in your pocket. Principal paydown, appreciation and tax effects are extra and are not counted here."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="https://simpleownertools.gumroad.com">Store</a></nav></header>
+<main>
+<h1>Rental Property Cash Flow Calculator</h1>
+
+<p>See what a rental really puts in your pocket each month and year after vacancy, expenses and the mortgage. You also get cap rate and cash-on-cash return.</p>
+<div class="card"><form onsubmit="return false">
+<h2 style="margin-top:0">Income</h2><div class="grid">
+<div><label for="rent">Monthly rent $</label><input id="rent" type="number" inputmode="decimal" step="any" value="1800"></div>
+<div><label for="otherIncome">Other monthly income $ <small>(laundry, pet fees)</small></label><input id="otherIncome" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="vacancyPct">Vacancy % <small>(rent you expect to miss)</small></label><input id="vacancyPct" type="number" inputmode="decimal" step="any" value="5"></div>
+</div>
+<h2>Monthly expenses</h2><div class="grid">
+<div><label for="tax">Property tax $ per month</label><input id="tax" type="number" inputmode="decimal" step="any" value="200"></div>
+<div><label for="insurance">Insurance $ per month</label><input id="insurance" type="number" inputmode="decimal" step="any" value="100"></div>
+<div><label for="repairs">Repairs &amp; upkeep $ per month</label><input id="repairs" type="number" inputmode="decimal" step="any" value="90"></div>
+<div><label for="mgmtPct">Management % <small>(of rent collected; 0 if self-managed)</small></label><input id="mgmtPct" type="number" inputmode="decimal" step="any" value="8"></div>
+<div><label for="utilities">Utilities you pay $</label><input id="utilities" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="hoa">HOA $</label><input id="hoa" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="otherExp">Other expenses $</label><input id="otherExp" type="number" inputmode="decimal" step="any" value="0"></div>
+</div>
+<h2>Mortgage</h2>
+<p style="margin-top:0">Enter your monthly payment (principal + interest), <em>or</em> leave it blank and fill in the loan.</p><div class="grid">
+<div><label for="payment">Monthly mortgage payment $ <small>(leave blank to figure it)</small></label><input id="payment" type="number" inputmode="decimal" step="any" value=""></div>
+<div><label for="loan">Loan amount $</label><input id="loan" type="number" inputmode="decimal" step="any" value="160000"></div>
+<div><label for="ratePct">Interest rate %</label><input id="ratePct" type="number" inputmode="decimal" step="any" value="6"></div>
+<div><label for="years">Loan term (years)</label><input id="years" type="number" inputmode="decimal" step="any" value="30"></div>
+</div>
+<h2>Purchase</h2><div class="grid">
+<div><label for="price">Purchase price $ <small>(for cap rate)</small></label><input id="price" type="number" inputmode="decimal" step="any" value="200000"></div>
+<div><label for="cashInvested">Cash you put in $ <small>(down payment + closing + rehab)</small></label><input id="cashInvested" type="number" inputmode="decimal" step="any" value="45000"></div>
+</div></form></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<div class="card cta"><strong>Track rent, late fees and expenses for every unit.</strong><br>
+<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker-pro">Rent Tracker Pro (cash flow by property)</a></div>
+<h2>How to use it</h2>
+<ol><li>Enter the monthly rent and how much vacancy to plan for (5% to 8% is common).</li><li>Enter monthly expenses. Divide yearly bills like taxes and insurance by 12.</li><li>Enter your mortgage payment, or the loan amount, rate and term.</li><li>Add the purchase price and the cash you put in to see cap rate and cash-on-cash return.</li></ol>
+<h2>Example</h2>
+<p class="example">Rent $1,800, 5% vacancy ($90), so $1,710 collected. Expenses: tax $200, insurance $100, repairs $90, management 8% of $1,710 ($136.80) = $526.80. Net operating income = <strong>$1,183.20</strong> a month. A $160,000 loan at 6% for 30 years is $959.28 a month, so cash flow is <strong>$223.92 a month ($2,687.03 a year)</strong>. Cap rate = $14,198.40 ÷ $200,000 = 7.10%. Cash-on-cash = $2,687.03 ÷ $45,000 = 5.97%.</p>
+<h2>Frequently asked questions</h2><h3>How do you calculate rental property cash flow?</h3><p>Start with rent, subtract vacancy, subtract operating expenses (taxes, insurance, repairs, management, utilities, HOA) to get net operating income, then subtract the mortgage payment. What is left is cash flow.</p><h3>What is cap rate?</h3><p>Cap rate is yearly net operating income divided by the purchase price. It ignores the loan, so it lets you compare properties no matter how they are financed.</p><h3>What is cash-on-cash return?</h3><p>Cash-on-cash return is yearly cash flow after the mortgage divided by the cash you actually put in: down payment, closing costs and upfront repairs.</p><h3>What vacancy rate should I use?</h3><p>Many landlords use 5% to 8%, which is roughly two to four weeks empty per year. Use your local numbers if you know them.</p><h3>Does cash flow include principal paydown or appreciation?</h3><p>No. This calculator shows cash in your pocket. Principal paydown, appreciation and tax effects are extra and are not counted here.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies, no tracking. Numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n){return n===null?'—':n.toFixed(2)+'%'};
+var ids=['rent','otherIncome','vacancyPct','tax','insurance','repairs','mgmtPct','utilities','hoa','otherExp','payment','loan','ratePct','years','price','cashInvested'];
+function run(){var o={};ids.forEach(function(i){o[i]=$(i).value});var r=SOT.rentalCashFlow(o);
+ var c=function(n){return '<span class="'+(n<0?'neg':'')+'">'+money(n)+'</span>'};
+ $('out').innerHTML='<tr><td>Rent collected (after vacancy)</td><td>'+money(r.collected)+'</td></tr><tr><td>Operating expenses</td><td>'+money(r.expenses)+'</td></tr><tr><td>Net operating income</td><td>'+money(r.noi)+' / mo</td></tr><tr><td>Mortgage payment</td><td>'+money(r.payment)+'</td></tr><tr class="big"><td>Monthly cash flow</td><td>'+c(r.cashFlow)+'</td></tr><tr class="big"><td>Yearly cash flow</td><td>'+c(r.cashFlowYear)+'</td></tr><tr><td>Cap rate</td><td>'+pct(r.capRatePct)+'</td></tr><tr><td>Cash-on-cash return</td><td>'+pct(r.cashOnCashPct)+'</td></tr>';}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();
+</script>
+</body>
+</html>

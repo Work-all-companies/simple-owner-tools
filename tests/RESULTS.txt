@@ -1,0 +1,41 @@
+PASS job labor: got 500.0000, want 500
+PASS job cost: got 1870.0000, want 1870
+PASS job price: got 2671.4286, want 2671.428571
+PASS job profit: got 801.4286, want 801.428571
+PASS job margin %: got 30.0000, want 30
+PASS job markup %: got 42.8571, want 42.857143
+PASS job zero-margin price: got 200.0000, want 200
+PASS job 50% margin price: got 2000.0000, want 2000
+PASS job 50% margin markup: got 100.0000, want 100
+job margin >=100 error: PASS
+PASS markup50->margin: got 33.3333, want 33.333333
+PASS margin25->markup: got 33.3333, want 33.333333
+PASS markup30->margin: got 23.0769, want 23.076923
+PASS mortgage 160k 6% 30y: got 959.2808, want 959.28
+PASS mortgage 200k 7% 30y: got 1330.6050, want 1330.6
+PASS mortgage 0% rate: got 833.3333, want 833.3333
+PASS rent collected: got 1710.0000, want 1710
+PASS rent expenses: got 526.8000, want 526.8
+PASS rent NOI: got 1183.2000, want 1183.2
+PASS rent cash flow /mo: got 223.9192, want 223.92
+PASS rent cash flow /yr: got 2687.0299, want 2687.03
+PASS cap rate %: got 7.0992, want 7.0992
+PASS cash-on-cash %: got 5.9712, want 5.9712
+PASS rent entered payment CF: got 183.2000, want 183.2
+no price -> cap rate blank: PASS
+PASS pro in days: got 11.0000, want 11
+PASS pro in actual: got 440.0000, want 440
+PASS pro in 365: got 433.9700, want 433.97
+PASS pro in 360: got 440.0000, want 440
+PASS pro out dim: got 28.0000, want 28
+PASS pro out days: got 10.0000, want 10
+PASS pro out actual: got 428.5700, want 428.57
+PASS pro out 365: got 394.5200, want 394.52
+PASS pro out 360: got 400.0000, want 400
+PASS leap dim: got 29.0000, want 29
+PASS leap days: got 15.0000, want 15
+PASS leap actual: got 620.6900, want 620.69
+PASS full month actual: got 1500.0000, want 1500
+bad date error: PASS
+
+36 passed, 0 failed
