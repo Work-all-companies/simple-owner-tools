@@ -26,8 +26,8 @@
 <div><label for="mode">This date is the</label><select id="mode"><option value="in">Move-in day (charge from this day to month end)</option><option value="out">Move-out day (charge from the 1st through this day)</option></select></div>
 </div></form></div>
 <div class="card results" aria-live="polite"><table id="out"></table></div>
-<div class="card cta"><strong>Keep every rent payment, partial month and late fee in one place.</strong><br>
-<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-starter-bundle">Landlord Starter Bundle</a></div>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Keep every rent payment, partial month and late fee in one place.</strong><br>
+<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker?code=LAUNCH25">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-starter-bundle?code=LAUNCH25">Landlord Starter Bundle</a></div>
 <h2>How to use it</h2>
 <ol><li>Enter the full monthly rent.</li><li>Pick the move-in or move-out date.</li><li>Choose whether it is a move-in (tenant pays from that day to the end of the month) or a move-out (tenant pays from the 1st through that day). Both the move-in and move-out days are counted as days the tenant pays for.</li></ol>
 <h2>The three methods</h2>
@@ -48,5 +48,6 @@ function run(){var r=SOT.proratedRent($('rent').value,$('date').value,$('mode').
  $('out').innerHTML='<tr><td>Days in that month</td><td>'+r.daysInMonth+'</td></tr><tr><td>Days charged</td><td>'+r.days+'</td></tr><tr class="big"><td>Days-in-month method</td><td>'+money(r.actual)+'</td></tr><tr><td>365-day year method</td><td>'+money(r.y365)+'</td></tr><tr><td>360-day (banker\'s) method</td><td>'+money(r.y360)+'</td></tr><tr><td>Daily rent (days-in-month)</td><td>'+money(SOT.round2(r.dailyActual))+'</td></tr>';}
 ['rent','date','mode'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
 </script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

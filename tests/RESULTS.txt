@@ -37,5 +37,23 @@ PASS leap days: got 15.0000, want 15
 PASS leap actual: got 620.6900, want 620.69
 PASS full month actual: got 1500.0000, want 1500
 bad date error: PASS
+PASS late 5% fee: got 60.0000, want 60
+PASS late total due: got 1260.0000, want 1260
+PASS late inside grace: got 0.0000, want 0
+PASS late flat+daily: got 120.0000, want 120
+PASS late capped at 5%: got 60.0000, want 60
+late capped flag: PASS
+PASS late lesser of $50/5%: got 50.0000, want 50
+PASS mow hours: got 1.9897, want 1.989669
+PASS mow price: got 149.2252, want 149.23
+PASS mow per acre: got 49.7417, want 49.74
+PASS mow raw small lot: got 39.6774, want 39.68
+PASS mow minimum applied: got 45.0000, want 45
+PASS mow surcharge: got 120.0000, want 120
+PASS deposit deductions: got 445.0000, want 445
+PASS deposit refund: got 1055.0000, want 1055
+PASS deposit refund zero: got 0.0000, want 0
+PASS deposit tenant owes: got 350.0000, want 350
+PASS 10 and 10 margin: got 17.3554, want 17.355372
 
-36 passed, 0 failed
+53 passed, 0 failed

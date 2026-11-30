@@ -70,8 +70,39 @@
     };
   }
 
+
+  // Rent late fee. Fee applies only when daysLate > graceDays.
+  function lateFee(o) {
+    var rent = num(o.rent), grace = num(o.graceDays), late = num(o.daysLate);
+    if (late <= grace) return { fee: 0, total: rent, capped: false, inGrace: true };
+    var fee = num(o.flat) + rent * num(o.pct) / 100 + num(o.daily) * (late - grace);
+    var caps = [];
+    if (num(o.capFlat) > 0) caps.push(num(o.capFlat));
+    if (num(o.capPct) > 0) caps.push(rent * num(o.capPct) / 100);
+    var cap = caps.length ? Math.min.apply(null, caps) : Infinity;
+    var capped = fee > cap; if (capped) fee = cap;
+    return { fee: fee, total: rent + fee, capped: capped, inGrace: false };
+  }
+  // Lawn mowing price per visit from time on site.
+  function mowingPrice(o) {
+    var acres = num(o.acres), aph = num(o.acresPerHour);
+    var mowHours = aph > 0 ? acres / aph : 0;
+    var hours = mowHours + num(o.trimHours) + num(o.travelHours);
+    var raw = hours * num(o.rate) * (1 + num(o.surchargePct) / 100);
+    var price = Math.max(raw, num(o.minimum));
+    return { mowHours: mowHours, hours: hours, raw: raw, price: price, minApplied: price > raw,
+      perAcre: acres > 0 ? price / acres : 0 };
+  }
+  // Security deposit: deposit minus unpaid rent and itemized deductions.
+  function depositReturn(deposit, items) {
+    var total = 0; (items || []).forEach(function (v) { total += num(v); });
+    var refund = num(deposit) - total;
+    return { deductions: total, refund: refund > 0 ? refund : 0, tenantOwes: refund < 0 ? -refund : 0 };
+  }
+
   var api = { jobPrice: jobPrice, marginFromMarkup: marginFromMarkup, markupFromMargin: markupFromMargin,
     mortgagePayment: mortgagePayment, rentalCashFlow: rentalCashFlow, daysInMonth: daysInMonth,
-    proratedRent: proratedRent, round2: round2 };
+    proratedRent: proratedRent, round2: round2,
+    lateFee: lateFee, mowingPrice: mowingPrice, depositReturn: depositReturn };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SOT = api;
 })(this);

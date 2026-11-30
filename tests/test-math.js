@@ -50,5 +50,31 @@ eq('leap dim', l.daysInMonth, 29); eq('leap days', l.days, 15); eq('leap actual'
 // 31-day month move-in on the 1st = full rent by days-in-month method
 eq('full month actual', S.proratedRent(1500,'2026-12-01','in').actual, 1500);
 console.log('bad date error:', S.proratedRent(1200,'2026-02-30','in').error ? 'PASS' : 'FAIL');
+
+// Late fee: 5% of 1200 after 5 grace days, 8 days late -> 60
+var lf = S.lateFee({rent:1200,pct:5,graceDays:5,daysLate:8});
+eq('late 5% fee', lf.fee, 60); eq('late total due', lf.total, 1260);
+eq('late inside grace', S.lateFee({rent:1200,pct:5,graceDays:5,daysLate:5}).fee, 0);
+// $50 flat + $10/day after 3 grace days, 10 days late -> 50 + 70 = 120; with 5% cap -> 60
+eq('late flat+daily', S.lateFee({rent:1200,flat:50,daily:10,graceDays:3,daysLate:10}).fee, 120);
+var lc = S.lateFee({rent:1200,flat:50,daily:10,graceDays:3,daysLate:10,capPct:5});
+eq('late capped at 5%', lc.fee, 60); console.log('late capped flag:', lc.capped ? 'PASS' : 'FAIL');
+// Lesser of $50 or 5% (rent 1200 -> 60) -> 50
+eq('late lesser of $50/5%', S.lateFee({rent:1200,pct:5,graceDays:5,daysLate:6,capFlat:50,capPct:5}).fee, 50);
+// Mowing: 3 acres, 2.42 ac/hr, 0.5 trim, 0.25 travel, $75/hr -> 1.98967 h, $149.23, $49.74/acre
+var mw = S.mowingPrice({acres:3,acresPerHour:2.42,trimHours:0.5,travelHours:0.25,rate:75});
+eq('mow hours', mw.hours, 1.989669, 0.0001); eq('mow price', mw.price, 149.23, 0.01); eq('mow per acre', mw.perAcre, 49.74, 0.01);
+// Minimum charge: 0.25 ac at 1.55 ac/hr + 0.25 + 0.25 at $60 -> $39.68, minimum $45 wins
+var mm = S.mowingPrice({acres:0.25,acresPerHour:1.55,trimHours:0.25,travelHours:0.25,rate:60,minimum:45});
+eq('mow raw small lot', mm.raw, 39.68, 0.01); eq('mow minimum applied', mm.price, 45);
+// 20% slope surcharge on $100 of time -> $120
+eq('mow surcharge', S.mowingPrice({acres:1,acresPerHour:1,rate:100,surchargePct:20}).price, 120);
+// Deposit: 1500 - (125 + 240 + 80) = 1055 back
+var dr = S.depositReturn(1500,[125,240,80,0]);
+eq('deposit deductions', dr.deductions, 445); eq('deposit refund', dr.refund, 1055);
+// Deposit 1000, unpaid rent 1200 + cleaning 150 -> tenant owes 350
+var d2 = S.depositReturn(1000,[1200,150]); eq('deposit refund zero', d2.refund, 0); eq('deposit tenant owes', d2.tenantOwes, 350);
+// 10 and 10 overhead and profit -> 21% markup -> 17.355% margin
+eq('10 and 10 margin', S.marginFromMarkup(21), 17.355372, 0.0001);
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

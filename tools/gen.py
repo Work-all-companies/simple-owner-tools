@@ -2,6 +2,25 @@ import json, html, os
 BASE = "https://work-all-companies.github.io/simple-owner-tools/"
 STORE = "https://simpleownertools.gumroad.com"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+import re
+CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_config.json")))
+def soon(h):
+    """Links to products going live Dec 1; only rendered once dec1_products_live is true."""
+    return h if CFG.get("dec1_products_live") else ""
+def launch_filter(doc):
+    """LAUNCH25 promo: add the code to product links and a banner line to product boxes.
+    Turn off with tools/remove_launch.sh (sets launch_active=false in site_config.json)."""
+    if not CFG.get("launch_active"):
+        return doc
+    code = CFG["launch_code"]
+    doc = re.sub(r'(https://simpleownertools\.gumroad\.com/l/[a-z0-9-]+)(?=["\'])', r'\1?code=' + code, doc)
+    banner = (f'<p class="launch"><strong>Launch week:</strong> 25% off with code {code}, '
+              f'through {CFG["launch_end_label"]}</p>')
+    doc = doc.replace('<div class="card cta">', '<div class="card cta">' + banner)
+    expiry = ("<script>(function(){if(Date.now()<Date.parse('" + CFG["launch_expires_utc"] + "'))return;"
+              "document.querySelectorAll('.launch').forEach(function(e){e.remove()});"
+              "document.querySelectorAll('a[href*=\"?code=" + code + "\"]').forEach(function(a){a.href=a.href.replace('?code=" + code + "','')});})();</script>")
+    return doc.replace('</body>', expiry + '\n</body>')
 
 def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
     ld = ('<script type="application/ld+json">' + json.dumps(extra_ld, ensure_ascii=False) + '</script>') if extra_ld else ""
@@ -44,7 +63,7 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
 </body>
 </html>
 '''
-    open(os.path.join(OUT,fname),"w").write(doc)
+    open(os.path.join(OUT,fname),"w").write(launch_filter(doc))
 
 def field(id, label, value="", hint="", step="any"):
     h = f' <small>{hint}</small>' if hint else ''
@@ -218,7 +237,7 @@ GUIDES = [
   "Contractor Estimate, Change Order & Invoice Forms Guide | Simple Owner Tools",
   "The six forms a one-truck contractor needs, in job order: estimate, change order, work order, punch list, invoice and receipt, and how to keep the numbers consistent.",
   '<strong>Free calculator:</strong> get the price for your estimate with the <a href="job-price-margin-calculator.html">Contractor Job Price &amp; Margin Calculator</a>.',
-  '<strong>Get the forms.</strong> All six as fillable PDFs with totals that add themselves up.<br>' + btn(STORE+"/l/contractor-paperwork-pack","Contractor Paperwork Pack") + btn(STORE+"/l/contractor-starter-bundle","Contractor Starter Bundle",True) + '<br>Run a lawn care business? See the ' + f'<a href="{STORE}/l/lawn-care-forms-pack">Lawn Care Business Forms Pack</a>.'),
+  '<strong>Get the forms.</strong> All six as fillable PDFs with totals that add themselves up.<br>' + btn(STORE+"/l/contractor-paperwork-pack","Contractor Paperwork Pack") + btn(STORE+"/l/contractor-starter-bundle","Contractor Starter Bundle",True) + '<br>Run a lawn care business? See the ' + f'<a href="{STORE}/l/lawn-care-forms-pack">Lawn Care Business Forms Pack</a>.' + soon(f'<br>Auto repair shop? See the <a href="{STORE}/l/auto-repair-forms-pack">Auto Repair Shop Forms Pack</a>. Cleaning business? See the <a href="{STORE}/l/cleaning-business-forms-pack">Cleaning Business Forms Pack</a>.')),
 ]
 for src, out, title, desc, calc_box, cta in GUIDES:
     md = open(os.path.join(SRC, src)).read()
@@ -234,6 +253,8 @@ for src, out, title, desc, calc_box, cta in GUIDES:
            "publisher":{"@type":"Organization","name":"Simple Owner Tools"}}
     page(out, title, desc, h1, body, None, "", art)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides2.py')).read())
+
 # ---------- Index ----------
 idx_body = f'''
 <p>Free, simple calculators for landlords, contractors and small business owners. No sign-up, no ads, no tracking. Just type your numbers.</p>
@@ -247,6 +268,10 @@ idx_body = f'''
 <li class="card"><h3 style="margin-top:0"><a href="track-rental-income-excel.html">How to track rental income and expenses in a simple spreadsheet</a></h3>A few minutes a month: rent received, expenses and cash flow by property.</li>
 <li class="card"><h3 style="margin-top:0"><a href="contractor-bid-tracker.html">How to track bids, wins and unpaid invoices as a small contractor</a></h3>One row per bid, a real win rate, and a one-minute list of who still owes you.</li>
 <li class="card"><h3 style="margin-top:0"><a href="move-in-move-out-inspection.html">How to do a move-in / move-out inspection that protects the deposit</a></h3>Walk the unit twice on the same form, take photos, and add up repairs on one page.</li>
+<li class="card"><h3 style="margin-top:0"><a href="how-to-calculate-late-fees-on-rent.html">How to calculate late fees on rent</a></h3>Flat, percent or daily fees after a grace period, with common state caps and a free calculator.</li>
+<li class="card"><h3 style="margin-top:0"><a href="security-deposit-itemized-deductions.html">Security deposit itemized deductions</a></h3>What you can deduct, state deadlines, a sample return letter and a deposit calculator.</li>
+<li class="card"><h3 style="margin-top:0"><a href="markup-vs-margin-for-contractors.html">Markup vs margin for contractors</a></h3>A 50% markup is only a 33% margin. Chart, converter and the "10 and 10" math.</li>
+<li class="card"><h3 style="margin-top:0"><a href="lawn-mowing-price-per-acre.html">How much to charge for lawn mowing per acre</a></h3>Typical 2026 per-acre rates and a calculator based on your own mowing time.</li>
 <li class="card"><h3 style="margin-top:0"><a href="contractor-estimate-invoice-forms.html">Estimate, change order and invoice: the six forms a contractor needs</a></h3>The paperwork for a job, in order, with numbers that match from estimate to receipt.</li>
 </ul>
 <div class="card cta"><strong>Want to track it all?</strong> Simple Owner Tools makes plain, ready-to-use spreadsheets and forms: rent trackers, job &amp; bid trackers, inspection kits and paperwork packs.<br><a class="btn" href="{STORE}">Visit the Simple Owner Tools store</a></div>
@@ -255,7 +280,7 @@ page("index.html","Free Calculators for Landlords & Contractors | Simple Owner T
  "Free, simple calculators for small business owners: contractor job price and margin, rental property cash flow, and prorated rent. No sign-up, no ads.",
  "Free Calculators for Landlords & Contractors", idx_body)
 
-pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES]
+pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES] + [g[0] for g in NEW_GUIDES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{BASE}{p}</loc><lastmod>2026-11-30</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)

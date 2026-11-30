@@ -47,8 +47,8 @@
 <div><label for="cashInvested">Cash you put in $ <small>(down payment + closing + rehab)</small></label><input id="cashInvested" type="number" inputmode="decimal" step="any" value="45000"></div>
 </div></form></div>
 <div class="card results" aria-live="polite"><table id="out"></table></div>
-<div class="card cta"><strong>Track rent, late fees and expenses for every unit.</strong><br>
-<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker-pro">Rent Tracker Pro (cash flow by property)</a></div>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Track rent, late fees and expenses for every unit.</strong><br>
+<a class="btn" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker?code=LAUNCH25">Landlord Rent Tracker</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/landlord-rent-tracker-pro?code=LAUNCH25">Rent Tracker Pro (cash flow by property)</a></div>
 <h2>How to use it</h2>
 <ol><li>Enter the monthly rent and how much vacancy to plan for (5% to 8% is common).</li><li>Enter monthly expenses. Divide yearly bills like taxes and insurance by 12.</li><li>Enter your mortgage payment, or the loan amount, rate and term.</li><li>Add the purchase price and the cash you put in to see cap rate and cash-on-cash return.</li></ol>
 <h2>Example</h2>
@@ -69,5 +69,6 @@ function run(){var o={};ids.forEach(function(i){o[i]=$(i).value});var r=SOT.rent
  $('out').innerHTML='<tr><td>Rent collected (after vacancy)</td><td>'+money(r.collected)+'</td></tr><tr><td>Operating expenses</td><td>'+money(r.expenses)+'</td></tr><tr><td>Net operating income</td><td>'+money(r.noi)+' / mo</td></tr><tr><td>Mortgage payment</td><td>'+money(r.payment)+'</td></tr><tr class="big"><td>Monthly cash flow</td><td>'+c(r.cashFlow)+'</td></tr><tr class="big"><td>Yearly cash flow</td><td>'+c(r.cashFlowYear)+'</td></tr><tr><td>Cap rate</td><td>'+pct(r.capRatePct)+'</td></tr><tr><td>Cash-on-cash return</td><td>'+pct(r.cashOnCashPct)+'</td></tr>';}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();
 </script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

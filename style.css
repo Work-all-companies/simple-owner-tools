@@ -31,3 +31,9 @@ ul.tools{list-style:none;padding:0}
 ul.tools li{margin:0 0 12px}
 footer{max-width:820px;margin:0 auto;padding:18px;font-size:.88rem;color:#5b6775;border-top:1px solid #dde3ea}
 .example{background:#f0f3f7;border-left:4px solid #1f3b57;padding:10px 14px}
+.launch{margin:0 0 8px;padding:6px 10px;background:#ffd23f;border-radius:6px;font-size:.95rem}
+.answer{background:#e8f0fb;border:1px solid #b5cbe9}
+table.data{width:100%;border-collapse:collapse;background:#fff}
+table.data th,table.data td{border:1px solid #dde3ea;padding:7px 8px;text-align:left}
+table.data th{background:#f0f3f7}
+.sources{font-size:.9rem;color:#5b6775}
