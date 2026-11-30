@@ -22,6 +22,22 @@ def launch_filter(doc):
               "document.querySelectorAll('a[href*=\"?code=" + code + "\"]').forEach(function(a){a.href=a.href.replace('?code=" + code + "','')});})();</script>")
     return doc.replace('</body>', expiry + '\n</body>')
 
+def add_goat_clicks(doc):
+    """Name outbound Gumroad clicks so GoatCounter can count them per product."""
+    def repl(m):
+        tag = m.group(0)
+        if "data-goatcounter-click=" in tag:
+            return tag
+        path = m.group(1).split("?", 1)[0].rstrip("/")
+        slug = re.search(r"/l/([a-z0-9-]+)$", path)
+        name = f"gumroad-{slug.group(1)}" if slug else "gumroad-store"
+        return tag[:-1] + f' data-goatcounter-click="{name}">'
+    return re.sub(
+        r'<a\s[^>]*href="(https://simpleownertools\.gumroad\.com[^"]*)"[^>]*>',
+        repl,
+        doc,
+    )
+
 def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
     ld = ('<script type="application/ld+json">' + json.dumps(extra_ld, ensure_ascii=False) + '</script>') if extra_ld else ""
     if faqs:
@@ -47,6 +63,7 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {ld}
 </head>
 <body>
@@ -58,13 +75,13 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
 </main>
 <footer>
 <p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
-<p>No ads, no cookies, no tracking. Numbers you type stay in your browser. &middot; <a href="{STORE}">Simple Owner Tools store</a></p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="{STORE}">Simple Owner Tools store</a></p>
 </footer>
 {js}
 </body>
 </html>
 '''
-    open(os.path.join(OUT,fname),"w").write(launch_filter(doc))
+    open(os.path.join(OUT,fname),"w").write(add_goat_clicks(launch_filter(doc)))
 
 def field(id, label, value="", hint="", step="any"):
     h = f' <small>{hint}</small>' if hint else ''

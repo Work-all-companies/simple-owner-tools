@@ -1,6 +1,6 @@
 # Simple Owner Tools – Free Calculators
 
-Free, simple calculators for landlords and contractors. Plain HTML/CSS/JS, no build step, no ads, no cookies, no tracking.
+Free, simple calculators for landlords and contractors. Plain HTML/CSS/JS, no build step, no ads, no cookies. Page views and store-link clicks are counted with GoatCounter (privacy-friendly, no cookies).
 
 - Contractor Job Price & Margin Calculator – `job-price-margin-calculator.html`
 - Rental Property Cash Flow Calculator – `rental-cash-flow-calculator.html`
