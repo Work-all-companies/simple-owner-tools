@@ -57,6 +57,6 @@ var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US'
 var ids=['d1','d2','d3','d4','d5'];function run(){var r=SOT.depositReturn($('deposit').value,ids.map(function(i){return $(i).value}));
 $('out').innerHTML='<tr><td>Total deductions</td><td>'+money(r.deductions)+'</td></tr><tr class="big"><td>Return to tenant</td><td>'+money(r.refund)+'</td></tr>'+(r.tenantOwes>0?'<tr class="big"><td>Tenant still owes</td><td class="neg">'+money(r.tenantOwes)+'</td></tr>':'');}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

@@ -49,6 +49,6 @@ function run(){var r=SOT.proratedRent($('rent').value,$('date').value,$('mode').
  $('out').innerHTML='<tr><td>Days in that month</td><td>'+r.daysInMonth+'</td></tr><tr><td>Days charged</td><td>'+r.days+'</td></tr><tr class="big"><td>Days-in-month method</td><td>'+money(r.actual)+'</td></tr><tr><td>365-day year method</td><td>'+money(r.y365)+'</td></tr><tr><td>360-day (banker\'s) method</td><td>'+money(r.y360)+'</td></tr><tr><td>Daily rent (days-in-month)</td><td>'+money(SOT.round2(r.dailyActual))+'</td></tr>';}
 ['rent','date','mode'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run();
 </script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

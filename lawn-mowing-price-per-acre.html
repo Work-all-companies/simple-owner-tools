@@ -57,6 +57,6 @@ var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US'
 function run(){var r=SOT.mowingPrice({acres:$('acres').value,acresPerHour:$('acresPerHour').value,trimHours:$('trimHours').value,travelHours:$('travelHours').value,rate:$('rate').value,surchargePct:$('surchargePct').value,minimum:$('minimum').value});
 $('out').innerHTML='<tr><td>Mowing time</td><td>'+r.mowHours.toFixed(2)+' hours</td></tr><tr><td>Total time on the job</td><td>'+r.hours.toFixed(2)+' hours</td></tr><tr class="big"><td>Price per visit</td><td>'+money(r.price)+'</td></tr><tr><td>Price per acre</td><td>'+money(r.perAcre)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

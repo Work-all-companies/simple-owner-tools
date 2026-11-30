@@ -67,6 +67,6 @@ var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US'
 function run(){var r=SOT.lateFee({rent:$('rent').value,daysLate:$('daysLate').value,graceDays:$('graceDays').value,flat:$('flat').value,pct:$('pct').value,daily:$('daily').value,capFlat:$('capFlat').value,capPct:$('capPct').value});
 $('out').innerHTML=(r.inGrace?'<tr><td colspan="2">Still inside the grace period, so no late fee.</td></tr>':'')+'<tr class="big"><td>Late fee</td><td>'+money(r.fee)+'</td></tr><tr><td>Total due with rent</td><td>'+money(r.total)+'</td></tr>'+(r.capped?'<tr><td colspan="2">The cap you entered lowered the fee.</td></tr>':'');}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T06:00:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>
