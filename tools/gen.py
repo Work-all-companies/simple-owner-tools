@@ -3,12 +3,12 @@ BASE = "https://work-all-companies.github.io/simple-owner-tools/"
 STORE = "https://simpleownertools.gumroad.com"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
-def page(fname, title, desc, h1, body, faqs=None, script=""):
-    ld = ""
+def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
+    ld = ('<script type="application/ld+json">' + json.dumps(extra_ld, ensure_ascii=False) + '</script>') if extra_ld else ""
     if faqs:
         data = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
             {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
-        ld = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+        ld += '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
         faq_html = '<h2>Frequently asked questions</h2>' + "".join(
             f'<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>' for q,a in faqs)
         body = body + faq_html
@@ -31,7 +31,7 @@ def page(fname, title, desc, h1, body, faqs=None, script=""):
 </head>
 <body>
 <header class="site"><a href="./">Simple Owner Tools</a>
-<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="{STORE}">Store</a></nav></header>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="./#guides">Guides</a><a href="{STORE}">Store</a></nav></header>
 <main>
 <h1>{html.escape(h1)}</h1>
 {body}
@@ -193,6 +193,47 @@ page("prorated-rent-calculator.html","Prorated Rent Calculator for Move-In & Mov
  "Free prorated rent calculator for landlords and tenants. Enter monthly rent and a move-in or move-out date to get partial-month rent by days in month, 365-day or 360-day methods.",
  "Prorated Rent Calculator", pro_body, pro_faq, pro_js)
 
+
+# ---------- Guides ----------
+import markdown
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "guides-src")
+def btn(href, text, alt=False): return f'<a class="btn{" alt" if alt else ""}" href="{href}">{text}</a>'
+GUIDES = [
+ ("01-track-rental-income-excel.md", "track-rental-income-excel.html",
+  "How to Track Rental Income and Expenses in a Spreadsheet | Simple Owner Tools",
+  "A simple way for small landlords to track rent, expenses and cash flow by property in Excel or Google Sheets, with a monthly habit that takes a few minutes.",
+  '<strong>Free calculators:</strong> check a property with the <a href="rental-cash-flow-calculator.html">Rental Cash Flow Calculator</a>, or figure partial months with the <a href="prorated-rent-calculator.html">Prorated Rent Calculator</a>.',
+  '<strong>Skip the setup.</strong> Get a rent tracker that already works.<br>' + btn(STORE+"/l/landlord-rent-tracker","Landlord Rent Tracker") + btn(STORE+"/l/landlord-rent-tracker-pro","Rent Tracker Pro",True) + btn(STORE+"/l/landlord-starter-bundle","Landlord Starter Bundle",True)),
+ ("02-contractor-bid-tracker.md", "contractor-bid-tracker.html",
+  "How to Track Bids, Wins and Unpaid Invoices (Contractors) | Simple Owner Tools",
+  "How small contractors can track every bid, their real win rate, open bids and money still owed in one simple spreadsheet, with a weekly 10-minute habit.",
+  '<strong>Free calculator:</strong> price your next bid for the margin you want with the <a href="job-price-margin-calculator.html">Contractor Job Price &amp; Margin Calculator</a>.',
+  '<strong>Skip the setup.</strong> Get a bid tracker that already works.<br>' + btn(STORE+"/l/job-bid-tracker","Job &amp; Bid Tracker") + btn(STORE+"/l/contractor-starter-bundle","Contractor Starter Bundle",True)),
+ ("03-move-in-move-out-inspection.md", "move-in-move-out-inspection.html",
+  "Move-In / Move-Out Inspection Checklist Guide for Landlords | Simple Owner Tools",
+  "How to do a move-in and move-out rental inspection that protects the security deposit: what to write down, how to take photos, and how to total repairs.",
+  '<strong>Free calculator:</strong> tenant moving mid-month? Use the <a href="prorated-rent-calculator.html">Prorated Rent Calculator</a>.',
+  '<strong>Get the forms.</strong> Room-by-room pages, photo log and a repair summary that adds itself up.<br>' + btn(STORE+"/l/rental-inspection-kit","Rental Inspection Kit") + btn(STORE+"/l/landlord-starter-bundle","Landlord Starter Bundle",True)),
+ ("04-contractor-estimate-invoice-forms.md", "contractor-estimate-invoice-forms.html",
+  "Contractor Estimate, Change Order & Invoice Forms Guide | Simple Owner Tools",
+  "The six forms a one-truck contractor needs, in job order: estimate, change order, work order, punch list, invoice and receipt, and how to keep the numbers consistent.",
+  '<strong>Free calculator:</strong> get the price for your estimate with the <a href="job-price-margin-calculator.html">Contractor Job Price &amp; Margin Calculator</a>.',
+  '<strong>Get the forms.</strong> All six as fillable PDFs with totals that add themselves up.<br>' + btn(STORE+"/l/contractor-paperwork-pack","Contractor Paperwork Pack") + btn(STORE+"/l/contractor-starter-bundle","Contractor Starter Bundle",True) + '<br>Run a lawn care business? See the ' + f'<a href="{STORE}/l/lawn-care-forms-pack">Lawn Care Business Forms Pack</a>.'),
+]
+for src, out, title, desc, calc_box, cta in GUIDES:
+    md = open(os.path.join(SRC, src)).read()
+    lines = md.splitlines(); h1 = lines[0].lstrip("# ").strip(); rest = "\n".join(lines[1:])
+    body_html = markdown.markdown(rest, extensions=["sane_lists"])
+    # put the free-calculator box after the first section of text
+    parts = body_html.split("<h2>", 1)
+    body_html = parts[0] + f'<div class="card">{calc_box}</div>' + ("<h2>" + parts[1] if len(parts) > 1 else "")
+    body = f'<p style="color:#5b6775;margin-top:0">Guide &middot; Simple Owner Tools</p>{body_html}<div class="card cta">{cta}</div><p><a href="./">&larr; All free calculators and guides</a></p>'
+    art = {"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,
+           "url":BASE+out,"datePublished":"2026-11-30","dateModified":"2026-11-30",
+           "author":{"@type":"Organization","name":"Simple Owner Tools"},
+           "publisher":{"@type":"Organization","name":"Simple Owner Tools"}}
+    page(out, title, desc, h1, body, None, "", art)
+
 # ---------- Index ----------
 idx_body = f'''
 <p>Free, simple calculators for landlords, contractors and small business owners. No sign-up, no ads, no tracking. Just type your numbers.</p>
@@ -201,13 +242,20 @@ idx_body = f'''
 <li class="card"><h2 style="margin-top:0"><a href="rental-cash-flow-calculator.html">Rental Property Cash Flow Calculator</a></h2>Monthly and yearly cash flow after vacancy, expenses and mortgage, plus cap rate and cash-on-cash return.</li>
 <li class="card"><h2 style="margin-top:0"><a href="prorated-rent-calculator.html">Prorated Rent Calculator</a></h2>Partial-month rent for a move-in or move-out, shown by days-in-month, 365-day and 360-day methods.</li>
 </ul>
+<h2 id="guides">Guides</h2>
+<ul class="tools">
+<li class="card"><h3 style="margin-top:0"><a href="track-rental-income-excel.html">How to track rental income and expenses in a simple spreadsheet</a></h3>A few minutes a month: rent received, expenses and cash flow by property.</li>
+<li class="card"><h3 style="margin-top:0"><a href="contractor-bid-tracker.html">How to track bids, wins and unpaid invoices as a small contractor</a></h3>One row per bid, a real win rate, and a one-minute list of who still owes you.</li>
+<li class="card"><h3 style="margin-top:0"><a href="move-in-move-out-inspection.html">How to do a move-in / move-out inspection that protects the deposit</a></h3>Walk the unit twice on the same form, take photos, and add up repairs on one page.</li>
+<li class="card"><h3 style="margin-top:0"><a href="contractor-estimate-invoice-forms.html">Estimate, change order and invoice: the six forms a contractor needs</a></h3>The paperwork for a job, in order, with numbers that match from estimate to receipt.</li>
+</ul>
 <div class="card cta"><strong>Want to track it all?</strong> Simple Owner Tools makes plain, ready-to-use spreadsheets and forms: rent trackers, job &amp; bid trackers, inspection kits and paperwork packs.<br><a class="btn" href="{STORE}">Visit the Simple Owner Tools store</a></div>
 '''
 page("index.html","Free Calculators for Landlords & Contractors | Simple Owner Tools",
  "Free, simple calculators for small business owners: contractor job price and margin, rental property cash flow, and prorated rent. No sign-up, no ads.",
  "Free Calculators for Landlords & Contractors", idx_body)
 
-pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"]
+pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{BASE}{p}</loc><lastmod>2026-11-30</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)
