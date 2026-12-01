@@ -76,5 +76,65 @@ eq('deposit deductions', dr.deductions, 445); eq('deposit refund', dr.refund, 10
 var d2 = S.depositReturn(1000,[1200,150]); eq('deposit refund zero', d2.refund, 0); eq('deposit tenant owes', d2.tenantOwes, 350);
 // 10 and 10 overhead and profit -> 21% markup -> 17.355% margin
 eq('10 and 10 margin', S.marginFromMarkup(21), 17.355372, 0.0001);
+// ---- Pricing calculators (hand-calculated) ----
+// Lawn: 10,000 sq ft at 15,000/hr = 0.6667 h; +35 min = 1.25 h; x $60 = $75; +$3 fuel = $78; weekly 10% off = $70.20; 26 visits = $1,825.20; $7.80 per 1,000 sq ft
+var lp = S.lawnPrice({sqft:10000,sqftPerHour:15000,trimMin:15,cleanupMin:10,travelMin:10,rate:60,fuel:3,minimum:40,discountPct:10,visits:26});
+eq('lawn hours', lp.hours, 1.25, 0.0001); eq('lawn price', lp.price, 78); eq('lawn weekly price', lp.recurring, 70.2); eq('lawn season', lp.season, 1825.2); eq('lawn per 1000 sqft', lp.per1000, 7.8);
+// Tiny lawn: 2,000 sq ft, 0.133 h + 0.5 h at $60 = $38 -> minimum $40 wins; 20% surcharge on $100 time -> $120
+eq('lawn minimum applied', S.lawnPrice({sqft:2000,sqftPerHour:15000,trimMin:15,cleanupMin:5,travelMin:10,rate:60,minimum:40}).price, 40);
+eq('lawn surcharge', S.lawnPrice({sqft:15000,sqftPerHour:15000,rate:100,surchargePct:20}).price, 120);
+eq('lawn zero speed safe', S.lawnPrice({sqft:1000,sqftPerHour:0,rate:60}).price, 0);
+// Snow: 1800/6000 = 0.3 h + 20 min = 0.6333 h x $75 = $47.50 + $10 = $57.50; contract 10% off = $51.75; 12 pushes = $621; 4 months = $155.25
+var sn = S.snowPrice({sqft:1800,sqftPerHour:6000,setupMin:10,travelMin:10,rate:75,equipment:10,minimum:35,contractDiscountPct:10,pushes:12,months:4});
+eq('snow price', sn.price, 57.5); eq('snow contract visit', sn.contractVisit, 51.75); eq('snow season', sn.season, 621); eq('snow monthly', sn.monthly, 155.25);
+// Snow: ice melt $20 at 25% markup = $25; 50% deep-snow surcharge on $47.50 labor = $71.25; total with $10 equipment = $106.25
+eq('snow deep + ice melt', S.snowPrice({sqft:1800,sqftPerHour:6000,setupMin:10,travelMin:10,rate:75,equipment:10,material:20,materialMarkupPct:25,deepPct:50}).price, 106.25);
+eq('snow minimum applied', S.snowPrice({sqft:300,sqftPerHour:6000,rate:60,minimum:35}).price, 35);
+// Auto shop rate: (12000 + 2x6500 + 5000) / (2x120) = 30000/240 = $125/h
+var sr = S.shopRate({overhead:12000,techs:2,techPay:6500,profit:5000,billableHours:120});
+eq('shop monthly need', sr.monthlyNeed, 30000); eq('shop hours', sr.hoursAvail, 240); eq('shop rate', sr.rate, 125);
+eq('shop rate zero hours safe', S.shopRate({overhead:1000,techs:0,billableHours:100}).rate, 0);
+// Auto job: labor 2.5 x 125 = 312.50; parts 180 x 1.40 = 252; supplies 5% of labor = 15.625; total 580.125
+var aj = S.autoJob({hours:2.5,rate:125,parts:180,markupPct:40,suppliesPct:5});
+eq('auto labor', aj.labor, 312.5); eq('auto parts', aj.parts, 252); eq('auto supplies', aj.supplies, 15.625); eq('auto total', aj.total, 580.125); eq('auto parts profit', aj.partsProfit, 72);
+// With sublet $100 and 8% tax on parts (252 x 0.08 = 20.16): 580.125 + 100 + 20.16 = 700.285
+eq('auto sublet + tax', S.autoJob({hours:2.5,rate:125,parts:180,markupPct:40,suppliesPct:5,sublet:100,taxPct:8}).total, 700.285, 0.0001);
+// Tint: 2 windows of 30x24 in = 10 sq ft of glass
+var tw=[{qty:2,w:30,h:24}];
+var tp = S.tintPrice({windows:tw,filmPerSqft:4,wastePct:20,setupMin:30,minPerWindow:15,removeMin:0,rate:40,consumables:10,marginPct:50,minimum:0});
+// film 12 sq ft x $4 = $48; minutes 30 + 2x15 = 60 -> $40 labor; cost 48+40+10 = 98; price 98/0.5 = 196; profit 98; $19.60 per sq ft
+eq('tint area', tp.area, 10); eq('tint billed area', tp.billed, 12); eq('tint film', tp.film, 48); eq('tint labor', tp.labor, 40);
+eq('tint cost', tp.cost, 98); eq('tint price', tp.price, 196); eq('tint profit', tp.profit, 98); eq('tint per sqft', tp.perSqft, 19.6);
+eq('tint minimum applied', S.tintPrice({windows:tw,filmPerSqft:4,wastePct:20,setupMin:30,minPerWindow:15,rate:40,consumables:10,marginPct:50,minimum:250}).price, 250);
+console.log('tint margin 100 error:', S.tintPrice({windows:tw,marginPct:100}).error ? 'PASS' : 'FAIL');
+eq('tint removal adds time', S.tintPrice({windows:tw,filmPerSqft:0,setupMin:0,minPerWindow:15,removeMin:15,rate:60,marginPct:0}).labor, 60);
+// Cleaning: 1800 / 350 = 5.142857 cleaner-hours x $35 = $180 + 5 + 5 = $190; recurring 10% off = $171; 2/month = $342; 2 cleaners -> 2.5714 h on site
+var cl = S.cleaningPrice({sqft:1800,sqftPerHour:350,cleaners:2,rate:35,supplies:5,travel:5,minimum:90,discountPct:10,visitsPerMonth:2,addons:[]});
+eq('clean price', cl.price, 190); eq('clean recurring', cl.recurring, 171); eq('clean month', cl.month, 342); eq('clean team hours', cl.teamHours, 2.571429, 0.0001); eq('clean per sqft', cl.perSqft, 0.105556, 0.0001);
+// Add-ons: 1 oven (30 min, $35) + 5 windows (5 min, $4) = 55 min = 0.9167 h x $35 = $32.08 labor, $55 fees. Base 180 + 32.0833 + 55 + 10 = 277.0833
+var ca = S.cleaningPrice({sqft:1800,sqftPerHour:350,cleaners:2,rate:35,supplies:5,travel:5,addons:[{qty:1,minutes:30,fee:35},{qty:5,minutes:5,fee:4}]});
+eq('clean addon fees', ca.addOnFees, 55); eq('clean with add-ons', ca.price, 277.0833, 0.001);
+// Heavy condition +50% on 180 labor = 270 + 10 = 280
+eq('clean condition surcharge', S.cleaningPrice({sqft:1800,sqftPerHour:350,cleaners:2,rate:35,supplies:5,travel:5,conditionPct:50}).price, 280);
+eq('clean minimum applied', S.cleaningPrice({sqft:500,sqftPerHour:350,cleaners:1,rate:35,minimum:90}).price, 90);
+
+// ---- Pricing pages exist, are wired up, and only link live products ----
+var fs = require('fs'), path = require('path');
+var root = path.join(__dirname, '..');
+var cfg = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'site_config.json'), 'utf8'));
+var calcPages = ['lawn-mowing-price-calculator.html','snow-removal-price-calculator.html','auto-repair-labor-rate-calculator.html','window-tint-price-calculator.html','house-cleaning-price-calculator.html'];
+var indexHtml = fs.readFileSync(path.join(root,'index.html'),'utf8'), sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+function ok(name, cond) { console.log((cond ? 'PASS ' : 'FAIL ') + name); cond ? pass++ : fail++; }
+calcPages.forEach(function (f) {
+  var h = fs.readFileSync(path.join(root, f), 'utf8');
+  ok(f + ' has calculator + calc.js', /id="out/.test(h) && h.indexOf('src="calc.js"') > 0);
+  ok(f + ' has GoatCounter snippet', h.indexOf('data-goatcounter="https://simpleownertools.goatcounter.com/count"') > 0);
+  ok(f + ' has FAQ + canonical', h.indexOf('FAQPage') > 0 && h.indexOf('rel="canonical"') > 0);
+  var links = h.match(/<a [^>]*href="https:\/\/simpleownertools\.gumroad\.com[^"]*"[^>]*>/g) || [];
+  ok(f + ' every Gumroad link has a click name', links.length > 0 && links.every(function (a) { return /data-goatcounter-click="gumroad-[a-z0-9-]+"/.test(a); }));
+  ok(f + ' in index and sitemap', indexHtml.indexOf('href="' + f + '"') > 0 && sitemap.indexOf('/' + f + '</loc>') > 0);
+  ok(f + ' no personal or location mentions', !/brett|atlantic|iowa|keegan/i.test(h));
+  if (!cfg.dec1_products_live) ok(f + ' links no Dec 1 products yet', !/auto-repair-forms-pack|cleaning-business-forms-pack|job-bid-tracker-pro|price-jobs-to-profit|custom-spreadsheet-build/.test(h));
+});
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

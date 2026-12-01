@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ADKojG0zzU8iyVpjYUh08ErdIvrX4rqqVGQHI9K0hCM" />
+<title>Lawn Mowing Price Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free lawn mowing price calculator. Enter lawn size, mowing speed, trim and travel time and your hourly rate to get a price per visit and for the season.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/lawn-mowing-price-calculator.html">
+<meta property="og:title" content="Lawn Mowing Price Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free lawn mowing price calculator. Enter lawn size, mowing speed, trim and travel time and your hourly rate to get a price per visit and for the season.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/lawn-mowing-price-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lawn Mowing Price Calculator: How Much to Charge per Lawn", "description": "Free lawn mowing price calculator. Enter lawn size, mowing speed, trim and travel time and your hourly rate to get a price per visit and for the season.", "url": "https://work-all-companies.github.io/simple-owner-tools/lawn-mowing-price-calculator.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Simple Owner Tools"}, "publisher": {"@type": "Organization", "name": "Simple Owner Tools"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I charge to mow a lawn?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single right number. It depends on lawn size, how fast you mow, how much trimming there is, your travel time and your costs. Work out your time on the job, multiply by the hourly rate you need, add fuel, and compare it with what other local crews charge."}}, {"@type": "Question", "name": "Should I charge by square foot, by the acre or by the hour?", "acceptedAnswer": {"@type": "Answer", "text": "Customers usually want one flat price per visit. Use time and your hourly rate to work out that price, then check it as a price per 1,000 sq ft or per acre to make sure it is consistent across your route."}}, {"@type": "Question", "name": "How fast can I mow a lawn?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the mower, deck width, the shape of the lawn and the obstacles. The only reliable way is to time yourself on a measured patch, then enter your own sq ft per hour."}}, {"@type": "Question", "name": "Should I have a minimum charge?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Small lawns can take less time than the drive, fuel and setup. A minimum charge guarantees each stop pays for itself."}}, {"@type": "Question", "name": "Should I give weekly customers a discount?", "acceptedAnswer": {"@type": "Answer", "text": "Many mowing businesses do, because recurring customers give them steady work and a planned route. Choose a discount you can afford and enter it above to see the season total."}}, {"@type": "Question", "name": "What should my hourly rate cover?", "acceptedAnswer": {"@type": "Answer", "text": "Your own pay plus the cost of running the business: equipment, fuel, repairs, insurance, marketing and the time you spend quoting and billing."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="./#pricing">How Much to Charge</a><a href="./#guides">Guides</a><a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Store</a></nav></header>
+<main>
+<h1>Lawn Mowing Price Calculator: How Much to Charge per Lawn</h1>
+<p style="color:#5b6775;margin-top:0">Guide &middot; Simple Owner Tools</p>
+<div class="card answer"><strong>Quick answer:</strong> price a lawn from the time it takes you. <strong>(mowing time + trim, cleanup and travel time) &times; your hourly rate + fuel</strong>, then apply a minimum charge so tiny lawns still pay for the trip. The calculator below does the math as you type.</div>
+<div class="card"><h2 style="margin-top:0">Lawn mowing price calculator</h2><div class="grid">
+<div><label for="sqft">Lawn size (sq ft) <small>(mowable grass; 43,560 sq ft = 1 acre)</small></label><input id="sqft" type="number" inputmode="decimal" step="any" value="10000"></div>
+<div><label for="sph">Mowing speed (sq ft per hour) <small>(time yourself; wider decks are faster)</small></label><input id="sph" type="number" inputmode="decimal" step="any" value="15000"></div>
+<div><label for="trim">Trim and edge (minutes)</label><input id="trim" type="number" inputmode="decimal" step="any" value="15"></div>
+<div><label for="cleanup">Blow and cleanup (minutes)</label><input id="cleanup" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="travel">Travel to the lawn (minutes)</label><input id="travel" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="rate">Your hourly rate $ <small>(what you want to earn per hour)</small></label><input id="rate" type="number" inputmode="decimal" step="any" value="60"></div>
+<div><label for="fuel">Fuel and supplies per visit $</label><input id="fuel" type="number" inputmode="decimal" step="any" value="3"></div>
+<div><label for="sur">Extra for slopes or obstacles % <small>(hills, fences, lots of trees)</small></label><input id="sur" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="min">Minimum charge per visit $</label><input id="min" type="number" inputmode="decimal" step="any" value="40"></div>
+<div><label for="disc">Weekly customer discount % <small>(0 for none)</small></label><input id="disc" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="visits">Mows per season <small>(for the season total)</small></label><input id="visits" type="number" inputmode="decimal" step="any" value="26"></div>
+</div></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<p class="example">The starting numbers are an <strong>example</strong>, not a market price. Replace the mowing speed, hourly rate and minimum with your own.</p>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Quote it, log it, bill it.</strong> The Lawn Care Business Forms Pack has an estimate, visit log, invoice and receipt that add up the totals for you.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/lawn-care-forms-pack?code=LAUNCH25" data-goatcounter-click="gumroad-lawn-care-forms-pack">Lawn Care Forms Pack</a></div>
+<h2>How to price a lawn mowing job</h2>
+<ol><li><strong>Measure the lawn.</strong> Use a free satellite map or a measuring wheel to get the mowable square feet. Leave out the house, driveway and beds. One acre is 43,560 sq ft.</li>
+<li><strong>Time your own mowing speed.</strong> Mow a measured patch with a stopwatch. Divide square feet by hours to get sq ft per hour. A wide deck on open grass is much faster than a push mower around trees.</li>
+<li><strong>Add the work around the mowing.</strong> Trimming, edging, blowing off the drive and driving to the job all take paid time.</li>
+<li><strong>Pick an hourly rate that covers your costs.</strong> It has to pay you and also cover equipment, insurance, repairs and slow days, not just your wages.</li>
+<li><strong>Set a minimum.</strong> A small lawn can take less time than the drive. A minimum charge keeps every stop worth it.</li>
+<li><strong>Decide on recurring pricing.</strong> Many crews give weekly customers a lower price because the route is planned and the grass is shorter. Enter that discount to see the season total.</li></ol>
+<h2>Example</h2>
+<p class="example">A 10,000 sq ft lawn at 15,000 sq ft per hour is 0.67 hours of mowing. Add 15 minutes of trimming, 10 of cleanup and 10 of travel (0.58 hours) for 1.25 hours on the job. At $60 an hour that is $75, plus $3 for fuel and supplies = <strong>$78.00 per visit</strong>. These figures are examples only.</p>
+<h2>Per lawn, per acre or by the hour?</h2>
+<p>Customers like a flat price per visit, so quote that. Work it out from your time, as above, then round to a clean number. For large open properties you can also check your price per acre: see <a href="lawn-mowing-price-per-acre.html">how much to charge for lawn mowing per acre</a>.</p>
+<p>Pricing a bigger job with materials and overhead? Use the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
+<p><a href="./">&larr; All free calculators and guides</a></p><h2>Frequently asked questions</h2><h3>How much should I charge to mow a lawn?</h3><p>There is no single right number. It depends on lawn size, how fast you mow, how much trimming there is, your travel time and your costs. Work out your time on the job, multiply by the hourly rate you need, add fuel, and compare it with what other local crews charge.</p><h3>Should I charge by square foot, by the acre or by the hour?</h3><p>Customers usually want one flat price per visit. Use time and your hourly rate to work out that price, then check it as a price per 1,000 sq ft or per acre to make sure it is consistent across your route.</p><h3>How fast can I mow a lawn?</h3><p>It depends on the mower, deck width, the shape of the lawn and the obstacles. The only reliable way is to time yourself on a measured patch, then enter your own sq ft per hour.</p><h3>Should I have a minimum charge?</h3><p>Yes. Small lawns can take less time than the drive, fuel and setup. A minimum charge guarantees each stop pays for itself.</p><h3>Should I give weekly customers a discount?</h3><p>Many mowing businesses do, because recurring customers give them steady work and a planned route. Choose a discount you can afford and enter it above to see the season total.</p><h3>What should my hourly rate cover?</h3><p>Your own pay plus the cost of running the business: equipment, fuel, repairs, insurance, marketing and the time you spend quoting and billing.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var r=SOT.lawnPrice({sqft:$('sqft').value,sqftPerHour:$('sph').value,trimMin:$('trim').value,cleanupMin:$('cleanup').value,travelMin:$('travel').value,rate:$('rate').value,fuel:$('fuel').value,surchargePct:$('sur').value,minimum:$('min').value,discountPct:$('disc').value,visits:$('visits').value});
+$('out').innerHTML='<tr><td>Mowing time</td><td>'+r.mowHours.toFixed(2)+' hours</td></tr><tr><td>Total time on the job</td><td>'+r.hours.toFixed(2)+' hours</td></tr><tr class="big"><td>Price per visit (one-time)</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Weekly customer price per visit</td><td>'+money(r.recurring)+'</td></tr><tr><td>Season total at the weekly price</td><td>'+money(r.season)+'</td></tr><tr><td>Price per 1,000 sq ft</td><td>'+money(r.per1000)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+</body>
+</html>

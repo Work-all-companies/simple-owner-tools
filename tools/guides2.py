@@ -93,7 +93,7 @@ body=f'''{TAG}
 <h2>Example</h2>
 <p class="example">3 open acres with a 60-inch mower (2.42 acres an hour): 1.24 hours mowing + 0.5 hours trimming and blowing + 0.25 hours travel = 1.99 hours. At $75 an hour that's <strong>$149.23 a visit, or $49.74 per acre</strong>. The same 3 acres with a 48-inch mower takes about 40 minutes longer, so quote from the mower you'll actually use.</p>
 <div class="card cta"><strong>Quote it, log it, bill it.</strong> The Lawn Care Business Forms Pack has an estimate, visit log, invoice and receipt that add up the totals for you.<br>{btn(L("lawn-care-forms-pack"),"Lawn Care Forms Pack")}</div>
-<p>Pricing other jobs? Try the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
+<p>Pricing a regular residential lawn? Try the <a href="lawn-mowing-price-calculator.html">Lawn Mowing Price Calculator</a>, which works from square feet. For other jobs, try the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
 {BACK}'''
 faqs=[("How much should I charge to mow an acre?","About $50 to $200 per acre per mow is typical. Around $150 to $200 is common for a single 1-acre yard, and the per-acre price usually goes down as the property gets bigger."),
 ("How much should I charge to mow 2 acres?","Typical 2026 guides put 2 acres at roughly $250 to $350 a mow. Check it against your own time: mowing hours plus trimming and travel, times your hourly rate."),

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ADKojG0zzU8iyVpjYUh08ErdIvrX4rqqVGQHI9K0hCM" />
+<title>Snow Removal Price Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free snow removal pricing calculator. Work out a price per visit and a seasonal contract from area cleared, time, equipment and ice melt costs.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/snow-removal-price-calculator.html">
+<meta property="og:title" content="Snow Removal Price Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free snow removal pricing calculator. Work out a price per visit and a seasonal contract from area cleared, time, equipment and ice melt costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/snow-removal-price-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Snow Removal Price Calculator: How Much to Charge per Plow or Shovel", "description": "Free snow removal pricing calculator. Work out a price per visit and a seasonal contract from area cleared, time, equipment and ice melt costs.", "url": "https://work-all-companies.github.io/simple-owner-tools/snow-removal-price-calculator.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Simple Owner Tools"}, "publisher": {"@type": "Organization", "name": "Simple Owner Tools"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I charge for snow removal?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the area, the equipment you use, how long it takes, your travel time and your costs. Work out your hours on the job, multiply by the hourly rate you need, add equipment, fuel and ice melt, and compare with local contractors."}}, {"@type": "Question", "name": "Should I charge per visit or for the season?", "acceptedAnswer": {"@type": "Answer", "text": "Both work. Per-visit pricing follows the weather and is simple to explain. A seasonal contract gives you steady income and the customer a predictable bill. Spell out what happens in a light or heavy winter."}}, {"@type": "Question", "name": "Should I charge extra for deep snow?", "acceptedAnswer": {"@type": "Answer", "text": "Many contractors do. Heavy, wet or drifted snow takes longer and is harder on equipment. Put the trigger depth and the extra charge in the agreement before the first storm."}}, {"@type": "Question", "name": "What should I include in a snow removal agreement?", "acceptedAnswer": {"@type": "Answer", "text": "What areas you clear, how much snow triggers a visit, response time, whether ice melt is included, the price per visit or season, how and when you bill, and what happens if access is blocked."}}, {"@type": "Question", "name": "Should I have a minimum charge?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A short driveway can take less time than loading up and driving there. A minimum keeps every stop worth making."}}, {"@type": "Question", "name": "How do I price ice melt or salt?", "acceptedAnswer": {"@type": "Answer", "text": "Add your cost per visit and a markup to cover storage, spreading time and waste. Enter both above to see the effect on your price."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="./#pricing">How Much to Charge</a><a href="./#guides">Guides</a><a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Store</a></nav></header>
+<main>
+<h1>Snow Removal Price Calculator: How Much to Charge per Plow or Shovel</h1>
+<p style="color:#5b6775;margin-top:0">Guide &middot; Simple Owner Tools</p>
+<div class="card answer"><strong>Quick answer:</strong> price each visit from your time and costs: <strong>(clearing time + setup and travel) &times; your hourly rate, plus equipment, fuel and ice melt</strong>. Add an extra for deep snow and a minimum so a short driveway still pays. For a seasonal contract, multiply by the pushes you expect and offer a fair discount.</div>
+<div class="card"><h2 style="margin-top:0">Snow removal price calculator</h2><div class="grid">
+<div><label for="area">Area to clear (sq ft) <small>(driveway plus walks)</small></label><input id="area" type="number" inputmode="decimal" step="any" value="1800"></div>
+<div><label for="sph">Clearing speed (sq ft per hour) <small>(plow, blower or shovel; time yourself)</small></label><input id="sph" type="number" inputmode="decimal" step="any" value="6000"></div>
+<div><label for="setup">Setup and load-up (minutes)</label><input id="setup" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="travel">Travel (minutes)</label><input id="travel" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="rate">Your hourly rate $ <small>(what you want to earn per hour)</small></label><input id="rate" type="number" inputmode="decimal" step="any" value="75"></div>
+<div><label for="deep">Extra for deep or heavy snow % <small>(0 for a normal fall)</small></label><input id="deep" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="equip">Equipment and fuel per visit $ <small>(fuel, blade wear, machine costs)</small></label><input id="equip" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="material">Ice melt cost per visit $ <small>(your cost; 0 if not applied)</small></label><input id="material" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="markup">Markup on ice melt %</label><input id="markup" type="number" inputmode="decimal" step="any" value="25"></div>
+<div><label for="min">Minimum charge per visit $</label><input id="min" type="number" inputmode="decimal" step="any" value="35"></div>
+<div><label for="cdisc">Seasonal contract discount % <small>(0 for none)</small></label><input id="cdisc" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="pushes">Expected visits per season <small>(your best guess for a normal winter)</small></label><input id="pushes" type="number" inputmode="decimal" step="any" value="12"></div>
+<div><label for="months">Contract months <small>(to spread payments evenly)</small></label><input id="months" type="number" inputmode="decimal" step="any" value="4"></div>
+</div></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<p class="example">The starting numbers are an <strong>example</strong>, not a market price. Replace the clearing speed, hourly rate, minimum and expected visits with your own.</p>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Estimate, log and invoice every visit.</strong> The Lawn Care Business Forms Pack works for any outdoor property service: a quote, a visit log, an invoice and a receipt with totals that add themselves up.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/lawn-care-forms-pack?code=LAUNCH25" data-goatcounter-click="gumroad-lawn-care-forms-pack">Lawn Care Forms Pack</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/job-bid-tracker?code=LAUNCH25" data-goatcounter-click="gumroad-job-bid-tracker">Job &amp; Bid Tracker</a></div>
+<h2>How to price snow removal</h2>
+<ol><li><strong>Measure what you clear.</strong> Multiply length by width for the driveway, then add walks, steps and any lot space. Enter total square feet.</li>
+<li><strong>Time yourself.</strong> Clear a measured area with a stopwatch to get sq ft per hour. A truck plow, a walk-behind blower and a shovel are very different speeds.</li>
+<li><strong>Count the time around the clearing.</strong> Loading the truck, driving to the property and finishing touches are all paid time.</li>
+<li><strong>Add the costs of running equipment.</strong> Fuel, blade or skid-shoe wear and ice melt cost money every visit.</li>
+<li><strong>Charge more for heavy storms.</strong> Deep, wet or drifted snow takes longer. Many contractors set a trigger depth and a surcharge in the agreement.</li>
+<li><strong>Offer per-visit or seasonal pricing.</strong> Per-visit pricing follows the weather. A seasonal contract gives you steady income and the customer a predictable bill, so a small discount can be worth it. Be clear about what happens in a light or heavy winter.</li></ol>
+<h2>Example</h2>
+<p class="example">1,800 sq ft at 6,000 sq ft per hour is 0.30 hours of clearing. Add 10 minutes of setup and 10 of travel (0.33 hours) for 0.63 hours. At $75 an hour that is $47.50, plus $10 equipment and fuel = <strong>$57.50 per visit</strong>. Twelve visits at a 10% contract discount would be $621.00 for the season. These figures are examples only.</p>
+<h2>Write down the rules</h2>
+<p>Whatever you charge, put it in writing: what is included, what snow depth triggers a visit, how fast you respond, whether ice melt is extra and what happens if the customer is billed monthly. A short agreement and an invoice for each visit avoid most arguments.</p>
+<p>Pricing a bigger job with materials and overhead? Use the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
+<p><a href="./">&larr; All free calculators and guides</a></p><h2>Frequently asked questions</h2><h3>How much should I charge for snow removal?</h3><p>It depends on the size of the area, the equipment you use, how long it takes, your travel time and your costs. Work out your hours on the job, multiply by the hourly rate you need, add equipment, fuel and ice melt, and compare with local contractors.</p><h3>Should I charge per visit or for the season?</h3><p>Both work. Per-visit pricing follows the weather and is simple to explain. A seasonal contract gives you steady income and the customer a predictable bill. Spell out what happens in a light or heavy winter.</p><h3>Should I charge extra for deep snow?</h3><p>Many contractors do. Heavy, wet or drifted snow takes longer and is harder on equipment. Put the trigger depth and the extra charge in the agreement before the first storm.</p><h3>What should I include in a snow removal agreement?</h3><p>What areas you clear, how much snow triggers a visit, response time, whether ice melt is included, the price per visit or season, how and when you bill, and what happens if access is blocked.</p><h3>Should I have a minimum charge?</h3><p>Yes. A short driveway can take less time than loading up and driving there. A minimum keeps every stop worth making.</p><h3>How do I price ice melt or salt?</h3><p>Add your cost per visit and a markup to cover storage, spreading time and waste. Enter both above to see the effect on your price.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var r=SOT.snowPrice({sqft:$('area').value,sqftPerHour:$('sph').value,setupMin:$('setup').value,travelMin:$('travel').value,rate:$('rate').value,deepPct:$('deep').value,equipment:$('equip').value,material:$('material').value,materialMarkupPct:$('markup').value,minimum:$('min').value,contractDiscountPct:$('cdisc').value,pushes:$('pushes').value,months:$('months').value});
+$('out').innerHTML='<tr><td>Clearing time</td><td>'+r.clearHours.toFixed(2)+' hours</td></tr><tr><td>Total time on the job</td><td>'+r.hours.toFixed(2)+' hours</td></tr><tr><td>Labor</td><td>'+money(r.labor)+'</td></tr><tr class="big"><td>Price per visit</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Contract price per visit</td><td>'+money(r.contractVisit)+'</td></tr><tr><td>Season total</td><td>'+money(r.season)+'</td></tr><tr><td>Monthly payment</td><td>'+money(r.monthly)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+</body>
+</html>

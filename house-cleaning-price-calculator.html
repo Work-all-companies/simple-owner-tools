@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ADKojG0zzU8iyVpjYUh08ErdIvrX4rqqVGQHI9K0hCM" />
+<title>House Cleaning Price Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free house cleaning price calculator. Enter home size, cleaning speed, team size, supplies and add-ons to get a price per visit, per sq ft and per month.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/house-cleaning-price-calculator.html">
+<meta property="og:title" content="House Cleaning Price Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free house cleaning price calculator. Enter home size, cleaning speed, team size, supplies and add-ons to get a price per visit, per sq ft and per month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/house-cleaning-price-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "House Cleaning Price Calculator: How Much to Charge per Clean", "description": "Free house cleaning price calculator. Enter home size, cleaning speed, team size, supplies and add-ons to get a price per visit, per sq ft and per month.", "url": "https://work-all-companies.github.io/simple-owner-tools/house-cleaning-price-calculator.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Simple Owner Tools"}, "publisher": {"@type": "Organization", "name": "Simple Owner Tools"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I charge to clean a house?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size and condition of the home, how fast your crew works, your team size and your costs. Work out the cleaner-hours the job takes, multiply by your rate per cleaner-hour, and add supplies, travel and add-ons."}}, {"@type": "Question", "name": "Should I charge by the hour, flat rate or per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Quote a flat price per visit, because customers like certainty. Build it from your time and hourly rate, then compare it per sq ft to keep quotes consistent."}}, {"@type": "Question", "name": "How do I find my cleaning speed?", "acceptedAnswer": {"@type": "Answer", "text": "Record how long each job takes your crew for a few weeks, then divide the cleaned square feet by cleaner-hours. Use your own average rather than a published figure."}}, {"@type": "Question", "name": "Should I charge extra for the first clean or a deep clean?", "acceptedAnswer": {"@type": "Answer", "text": "Many cleaners do, because a first visit or move-out takes longer than regular upkeep. Enter an extra percent for heavy condition to see the effect."}}, {"@type": "Question", "name": "How much should I discount for regular customers?", "acceptedAnswer": {"@type": "Answer", "text": "That is your choice. Many cleaning businesses give a small discount for weekly or biweekly visits because recurring work is steadier and cheaper to schedule. Make sure the discounted price still meets your hourly rate."}}, {"@type": "Question", "name": "What should my hourly rate cover?", "acceptedAnswer": {"@type": "Answer", "text": "Wages and payroll costs, insurance, supplies, vehicle costs, marketing, booking and quoting time, and profit for the business."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="./#pricing">How Much to Charge</a><a href="./#guides">Guides</a><a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Store</a></nav></header>
+<main>
+<h1>House Cleaning Price Calculator: How Much to Charge per Clean</h1>
+<p style="color:#5b6775;margin-top:0">Guide &middot; Simple Owner Tools</p>
+<div class="card answer"><strong>Quick answer:</strong> price a clean from the time it takes: <strong>(home size &divide; your cleaning speed + add-on time) &times; your hourly rate per cleaner, plus supplies and travel</strong>. Add a charge for add-ons and a minimum. The calculator below shows the per-visit price, the price per sq ft and a monthly total.</div>
+<div class="card"><h2 style="margin-top:0">House cleaning price calculator</h2><div class="grid">
+<div><label for="sqft">Home size (sq ft) <small>(cleaned area)</small></label><input id="sqft" type="number" inputmode="decimal" step="any" value="1800"></div>
+<div><label for="speed">Cleaning speed (sq ft per cleaner-hour) <small>(time your own crew; it varies a lot)</small></label><input id="speed" type="number" inputmode="decimal" step="any" value="350"></div>
+<div><label for="team">Cleaners on the job</label><input id="team" type="number" inputmode="decimal" step="any" value="2"></div>
+<div><label for="rate">Rate $ per cleaner-hour <small>(what you charge, covering wages and costs)</small></label><input id="rate" type="number" inputmode="decimal" step="any" value="35"></div>
+<div><label for="cond">Extra for heavy condition or deep clean % <small>(first visit, move-out, pets)</small></label><input id="cond" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="sup">Supplies per visit $</label><input id="sup" type="number" inputmode="decimal" step="any" value="5"></div>
+<div><label for="travel">Travel and fuel per visit $</label><input id="travel" type="number" inputmode="decimal" step="any" value="5"></div>
+<div><label for="min">Minimum charge per visit $</label><input id="min" type="number" inputmode="decimal" step="any" value="90"></div>
+<div><label for="disc">Recurring customer discount % <small>(0 for none)</small></label><input id="disc" type="number" inputmode="decimal" step="any" value="10"></div>
+<div><label for="vpm">Visits per month <small>(for the monthly total)</small></label><input id="vpm" type="number" inputmode="decimal" step="any" value="2"></div>
+</div>
+<h3>Add-ons</h3>
+<table class="data"><tr><th>Add-on</th><th>How many</th><th>Minutes each</th><th>Fee each $</th></tr>
+<tr><td>Inside oven</td><td><input id="aq1" type="number" step="any" value="0" aria-label="Oven count"></td><td><input id="am1" type="number" step="any" value="30" aria-label="Oven minutes"></td><td><input id="af1" type="number" step="any" value="35" aria-label="Oven fee"></td></tr>
+<tr><td>Inside fridge</td><td><input id="aq2" type="number" step="any" value="0" aria-label="Fridge count"></td><td><input id="am2" type="number" step="any" value="20" aria-label="Fridge minutes"></td><td><input id="af2" type="number" step="any" value="25" aria-label="Fridge fee"></td></tr>
+<tr><td>Interior windows</td><td><input id="aq3" type="number" step="any" value="0" aria-label="Window count"></td><td><input id="am3" type="number" step="any" value="5" aria-label="Window minutes"></td><td><input id="af3" type="number" step="any" value="4" aria-label="Window fee"></td></tr>
+<tr><td>Laundry loads</td><td><input id="aq4" type="number" step="any" value="0" aria-label="Laundry count"></td><td><input id="am4" type="number" step="any" value="15" aria-label="Laundry minutes"></td><td><input id="af4" type="number" step="any" value="10" aria-label="Laundry fee"></td></tr></table>
+</div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<p class="example">The starting numbers are an <strong>example</strong>, not a market price. Cleaning speed, rates and add-on fees differ by crew, home and region. Enter your own.</p>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Quote, checklist, invoice.</strong> Simple Owner Tools makes plain, ready-to-use forms and spreadsheets for small service businesses.<br><a class="btn" href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Visit the store</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/contractor-paperwork-pack?code=LAUNCH25" data-goatcounter-click="gumroad-contractor-paperwork-pack">Contractor Paperwork Pack</a></div>
+<h2>How to price a house cleaning</h2>
+<ol><li><strong>Start with home size.</strong> Square footage is a rough guide to how long a clean takes. Bedrooms, bathrooms, clutter and pets matter too, so adjust for them.</li>
+<li><strong>Know your own speed.</strong> Track how long each home takes your crew, then divide square feet by cleaner-hours. Use your own number, not someone else's.</li>
+<li><strong>Charge per cleaner-hour.</strong> Your rate has to cover wages, payroll costs, insurance, supplies, vehicle, marketing and the time you spend quoting and booking.</li>
+<li><strong>Add extras separately.</strong> Ovens, fridges, windows, laundry and similar tasks take extra time. List them as add-ons so customers see what they are paying for.</li>
+<li><strong>Charge more for a first or heavy clean.</strong> A first visit or move-out takes longer than regular upkeep. Enter the extra percent to cover it.</li>
+<li><strong>Use a minimum and a recurring discount.</strong> A minimum keeps short jobs worth the trip. A discount for regular visits is a common way to win steady work.</li></ol>
+<h2>Example</h2>
+<p class="example">A 1,800 sq ft home at 350 sq ft per cleaner-hour is 5.14 cleaner-hours, or about 2.6 hours with two cleaners. At $35 per cleaner-hour that is $180, plus $5 supplies and $5 travel = <strong>$190.00 per visit</strong>, or about $0.11 per sq ft. With a 10% recurring discount, twice a month is $342.00. Examples only.</p>
+<h2>Hourly, flat rate or per square foot?</h2>
+<p>Customers like a flat price for the visit, so quote that. Build it from time and an hourly rate, as above, then check it as a price per sq ft to keep your quotes consistent. For one-time deep cleans and move-outs, many cleaners quote by the hour with an estimate range, because the condition is hard to judge in advance.</p>
+<p>Pricing a bigger job with materials and overhead? Use the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
+<p><a href="./">&larr; All free calculators and guides</a></p><h2>Frequently asked questions</h2><h3>How much should I charge to clean a house?</h3><p>It depends on the size and condition of the home, how fast your crew works, your team size and your costs. Work out the cleaner-hours the job takes, multiply by your rate per cleaner-hour, and add supplies, travel and add-ons.</p><h3>Should I charge by the hour, flat rate or per square foot?</h3><p>Quote a flat price per visit, because customers like certainty. Build it from your time and hourly rate, then compare it per sq ft to keep quotes consistent.</p><h3>How do I find my cleaning speed?</h3><p>Record how long each job takes your crew for a few weeks, then divide the cleaned square feet by cleaner-hours. Use your own average rather than a published figure.</p><h3>Should I charge extra for the first clean or a deep clean?</h3><p>Many cleaners do, because a first visit or move-out takes longer than regular upkeep. Enter an extra percent for heavy condition to see the effect.</p><h3>How much should I discount for regular customers?</h3><p>That is your choice. Many cleaning businesses give a small discount for weekly or biweekly visits because recurring work is steadier and cheaper to schedule. Make sure the discounted price still meets your hourly rate.</p><h3>What should my hourly rate cover?</h3><p>Wages and payroll costs, insurance, supplies, vehicle costs, marketing, booking and quoting time, and profit for the business.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var ad=[];for(var i=1;i<=4;i++)ad.push({qty:$('aq'+i).value,minutes:$('am'+i).value,fee:$('af'+i).value});
+var r=SOT.cleaningPrice({sqft:$('sqft').value,sqftPerHour:$('speed').value,cleaners:$('team').value,rate:$('rate').value,conditionPct:$('cond').value,supplies:$('sup').value,travel:$('travel').value,minimum:$('min').value,discountPct:$('disc').value,visitsPerMonth:$('vpm').value,addons:ad});
+$('out').innerHTML='<tr><td>Cleaner-hours (all cleaners)</td><td>'+r.totalCleanerHours.toFixed(2)+' hours</td></tr><tr><td>Time on site with your team</td><td>'+r.teamHours.toFixed(2)+' hours</td></tr><tr><td>Labor</td><td>'+money(r.labor)+'</td></tr><tr><td>Add-on fees</td><td>'+money(r.addOnFees)+'</td></tr><tr class="big"><td>Price per visit (first clean)</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Recurring price per visit</td><td>'+money(r.recurring)+'</td></tr><tr><td>Monthly total at the recurring price</td><td>'+money(r.month)+'</td></tr><tr><td>Price per sq ft</td><td>'+money(r.perSqft)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+</body>
+</html>

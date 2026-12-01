@@ -100,9 +100,97 @@
     return { deductions: total, refund: refund > 0 ? refund : 0, tenantOwes: refund < 0 ? -refund : 0 };
   }
 
+
+  // Lawn mowing price per visit from lawn size (sq ft) and time on site.
+  function lawnPrice(o) {
+    var sqft = num(o.sqft), sph = num(o.sqftPerHour);
+    var mowHours = sph > 0 ? sqft / sph : 0;
+    var otherHours = (num(o.trimMin) + num(o.cleanupMin) + num(o.travelMin)) / 60;
+    var hours = mowHours + otherHours;
+    var raw = hours * num(o.rate) * (1 + num(o.surchargePct) / 100) + num(o.fuel);
+    var price = Math.max(raw, num(o.minimum));
+    var recurring = price * (1 - num(o.discountPct) / 100);
+    return { mowHours: mowHours, hours: hours, raw: raw, price: price, minApplied: price > raw,
+      recurring: recurring, season: recurring * num(o.visits),
+      per1000: sqft > 0 ? price / (sqft / 1000) : 0 };
+  }
+  // Snow removal price per visit, plus a seasonal contract.
+  function snowPrice(o) {
+    var area = num(o.sqft), sph = num(o.sqftPerHour);
+    var clearHours = sph > 0 ? area / sph : 0;
+    var hours = clearHours + (num(o.setupMin) + num(o.travelMin)) / 60;
+    var labor = hours * num(o.rate) * (1 + num(o.deepPct) / 100);
+    var material = num(o.material) * (1 + num(o.materialMarkupPct) / 100);
+    var raw = labor + num(o.equipment) + material;
+    var price = Math.max(raw, num(o.minimum));
+    var contractVisit = price * (1 - num(o.contractDiscountPct) / 100);
+    var season = contractVisit * num(o.pushes);
+    var months = num(o.months);
+    return { clearHours: clearHours, hours: hours, labor: labor, material: material, raw: raw, price: price,
+      minApplied: price > raw, contractVisit: contractVisit, season: season,
+      monthly: months > 0 ? season / months : 0 };
+  }
+  // Auto repair: the hourly labor rate a shop needs to cover costs and profit.
+  function shopRate(o) {
+    var hoursAvail = num(o.techs) * num(o.billableHours);
+    var need = num(o.overhead) + num(o.techs) * num(o.techPay) + num(o.profit);
+    return { hoursAvail: hoursAvail, monthlyNeed: need, rate: hoursAvail > 0 ? need / hoursAvail : 0 };
+  }
+  // Auto repair: price for one job (labor + parts + shop supplies + sublet + tax on parts).
+  function autoJob(o) {
+    var labor = num(o.hours) * num(o.rate);
+    var parts = num(o.parts) * (1 + num(o.markupPct) / 100);
+    var supplies = labor * num(o.suppliesPct) / 100;
+    var sublet = num(o.sublet);
+    var subtotal = labor + parts + supplies + sublet;
+    var tax = parts * num(o.taxPct) / 100;
+    return { labor: labor, parts: parts, partsProfit: parts - num(o.parts), supplies: supplies,
+      sublet: sublet, subtotal: subtotal, tax: tax, total: subtotal + tax };
+  }
+  // Window tint: film area from a list of windows {qty,w,h} in inches, then price from cost and margin.
+  function tintPrice(o) {
+    var area = 0, count = 0;
+    (o.windows || []).forEach(function (w) {
+      var q = num(w.qty); area += q * num(w.w) * num(w.h) / 144; count += q;
+    });
+    var billed = area * (1 + num(o.wastePct) / 100);
+    var film = billed * num(o.filmPerSqft);
+    var minutes = num(o.setupMin) + count * (num(o.minPerWindow) + num(o.removeMin));
+    var labor = minutes / 60 * num(o.rate);
+    var cost = film + labor + num(o.consumables);
+    var m = num(o.marginPct);
+    if (m >= 100) return { error: 'Margin must be under 100%.' };
+    var raw = cost / (1 - m / 100);
+    var price = Math.max(raw, num(o.minimum));
+    return { area: area, billed: billed, count: count, film: film, minutes: minutes, labor: labor,
+      cost: cost, raw: raw, price: price, minApplied: price > raw, profit: price - cost,
+      perSqft: area > 0 ? price / area : 0 };
+  }
+  // House cleaning price per visit from home size, cleaning speed, team size and add-ons.
+  function cleaningPrice(o) {
+    var sqft = num(o.sqft), speed = num(o.sqftPerHour), team = Math.max(num(o.cleaners), 1);
+    var cleanerHours = speed > 0 ? sqft / speed : 0;
+    var onSiteHours = cleanerHours / team;
+    var addOnHours = 0, addOnFees = 0;
+    (o.addons || []).forEach(function (a) {
+      addOnHours += num(a.qty) * num(a.minutes) / 60; addOnFees += num(a.qty) * num(a.fee);
+    });
+    var totalCleanerHours = (cleanerHours + addOnHours) * (1 + num(o.conditionPct) / 100);
+    var labor = totalCleanerHours * num(o.rate);
+    var raw = labor + num(o.supplies) + num(o.travel) + addOnFees;
+    var price = Math.max(raw, num(o.minimum));
+    var recurring = price * (1 - num(o.discountPct) / 100);
+    return { cleanerHours: cleanerHours, onSiteHours: onSiteHours, totalCleanerHours: totalCleanerHours,
+      teamHours: totalCleanerHours / team, labor: labor, addOnFees: addOnFees, raw: raw, price: price,
+      minApplied: price > raw, recurring: recurring, month: recurring * num(o.visitsPerMonth),
+      perSqft: sqft > 0 ? price / sqft : 0 };
+  }
+
   var api = { jobPrice: jobPrice, marginFromMarkup: marginFromMarkup, markupFromMargin: markupFromMargin,
     mortgagePayment: mortgagePayment, rentalCashFlow: rentalCashFlow, daysInMonth: daysInMonth,
     proratedRent: proratedRent, round2: round2,
-    lateFee: lateFee, mowingPrice: mowingPrice, depositReturn: depositReturn };
+    lateFee: lateFee, mowingPrice: mowingPrice, depositReturn: depositReturn,
+    lawnPrice: lawnPrice, snowPrice: snowPrice, shopRate: shopRate, autoJob: autoJob,
+    tintPrice: tintPrice, cleaningPrice: cleaningPrice };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SOT = api;
 })(this);

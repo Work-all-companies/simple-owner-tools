@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ADKojG0zzU8iyVpjYUh08ErdIvrX4rqqVGQHI9K0hCM" />
+<title>Auto Repair Labor Rate &amp; Job Price Calculator (Free) | Simple Owner Tools</title>
+<meta name="description" content="Free auto repair labor rate calculator. Find the shop rate you need to cover overhead and profit, then price a repair job with parts markup and shop supplies.">
+<link rel="canonical" href="https://work-all-companies.github.io/simple-owner-tools/auto-repair-labor-rate-calculator.html">
+<meta property="og:title" content="Auto Repair Labor Rate &amp; Job Price Calculator (Free) | Simple Owner Tools">
+<meta property="og:description" content="Free auto repair labor rate calculator. Find the shop rate you need to cover overhead and profit, then price a repair job with parts markup and shop supplies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://work-all-companies.github.io/simple-owner-tools/auto-repair-labor-rate-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Auto Repair Labor Rate and Job Price Calculator", "description": "Free auto repair labor rate calculator. Find the shop rate you need to cover overhead and profit, then price a repair job with parts markup and shop supplies.", "url": "https://work-all-companies.github.io/simple-owner-tools/auto-repair-labor-rate-calculator.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "Simple Owner Tools"}, "publisher": {"@type": "Organization", "name": "Simple Owner Tools"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate an auto repair shop labor rate?", "acceptedAnswer": {"@type": "Answer", "text": "Add monthly overhead, technician pay and the profit you want, then divide by the total billable hours your technicians produce in a month. The first calculator above does exactly that."}}, {"@type": "Question", "name": "What are billable hours?", "acceptedAnswer": {"@type": "Answer", "text": "Hours you actually charge customers for. They are usually fewer than hours paid, because of waiting, unbilled diagnosis, comebacks and slow periods."}}, {"@type": "Question", "name": "How much should I mark up parts?", "acceptedAnswer": {"@type": "Answer", "text": "Enough to cover the time to source them, returns and warranty work, and to contribute to profit. Many shops use a sliding scale that gives a higher percentage on cheap parts and a lower one on expensive parts. Check your own costs and local competition."}}, {"@type": "Question", "name": "What are shop supplies charges?", "acceptedAnswer": {"@type": "Answer", "text": "A small fee, often a percent of labor with a cap, that covers consumables like cleaners, rags and fasteners. Check your state's rules and show it on the estimate."}}, {"@type": "Question", "name": "Should I use book time or actual time?", "acceptedAnswer": {"@type": "Answer", "text": "Many shops quote from a published labor guide so customers get a consistent price however long it really takes. Track your actual hours too, so you can see whether your jobs are profitable."}}, {"@type": "Question", "name": "How often should I review my labor rate?", "acceptedAnswer": {"@type": "Answer", "text": "At least once a year, or whenever your rent, wages, insurance or equipment costs change."}}]}</script>
+</head>
+<body>
+<header class="site"><a href="./">Simple Owner Tools</a>
+<nav><a href="job-price-margin-calculator.html">Job Price</a><a href="rental-cash-flow-calculator.html">Rental Cash Flow</a><a href="prorated-rent-calculator.html">Prorated Rent</a><a href="./#pricing">How Much to Charge</a><a href="./#guides">Guides</a><a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Store</a></nav></header>
+<main>
+<h1>Auto Repair Labor Rate and Job Price Calculator</h1>
+<p style="color:#5b6775;margin-top:0">Guide &middot; Simple Owner Tools</p>
+<div class="card answer"><strong>Quick answer:</strong> your shop labor rate is <strong>(monthly overhead + technician pay + the profit you want) &divide; billable hours</strong>. Then a repair price is <strong>book hours &times; labor rate + parts with markup + shop supplies</strong>. Use both calculators below.</div>
+<div class="card"><h2 style="margin-top:0">1. What labor rate does my shop need?</h2><div class="grid">
+<div><label for="overhead">Monthly overhead $ <small>(rent, utilities, insurance, software, front desk, tools)</small></label><input id="overhead" type="number" inputmode="decimal" step="any" value="12000"></div>
+<div><label for="techs">Number of technicians</label><input id="techs" type="number" inputmode="decimal" step="any" value="2"></div>
+<div><label for="techpay">Pay per technician per month $ <small>(wages plus payroll costs)</small></label><input id="techpay" type="number" inputmode="decimal" step="any" value="6500"></div>
+<div><label for="profit">Monthly profit you want $</label><input id="profit" type="number" inputmode="decimal" step="any" value="5000"></div>
+<div><label for="bill">Billable hours per technician per month <small>(hours you actually bill, not hours paid)</small></label><input id="bill" type="number" inputmode="decimal" step="any" value="120"></div>
+</div></div>
+<div class="card results" aria-live="polite"><table id="out1"></table></div>
+<div class="card"><h2 style="margin-top:0">2. How much should I charge for this repair?</h2><div class="grid">
+<div><label for="hours">Labor hours <small>(book time or your own estimate)</small></label><input id="hours" type="number" inputmode="decimal" step="any" value="2.5"></div>
+<div><label for="rate">Labor rate $ per hour <small>(use the rate from step 1 or your posted rate)</small></label><input id="rate" type="number" inputmode="decimal" step="any" value="125"></div>
+<div><label for="parts">Parts cost $ <small>(what you pay for them)</small></label><input id="parts" type="number" inputmode="decimal" step="any" value="180"></div>
+<div><label for="pmark">Parts markup %</label><input id="pmark" type="number" inputmode="decimal" step="any" value="40"></div>
+<div><label for="sup">Shop supplies % of labor <small>(0 if you don't charge it)</small></label><input id="sup" type="number" inputmode="decimal" step="any" value="5"></div>
+<div><label for="sublet">Sublet or outside work $ <small>(machine shop, alignment, towing)</small></label><input id="sublet" type="number" inputmode="decimal" step="any" value="0"></div>
+<div><label for="tax">Sales tax on parts % <small>(enter your local rate if you charge it)</small></label><input id="tax" type="number" inputmode="decimal" step="any" value="0"></div>
+</div></div>
+<div class="card results" aria-live="polite"><table id="out2"></table></div>
+<p class="example">All starting numbers are <strong>examples</strong>, not shop averages. Enter your own costs; your area and your shop will be different.</p>
+<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Write it up properly.</strong> The Contractor Paperwork Pack has an estimate, work order, change order, invoice and receipt that add up the totals for you, and they suit repair and service shops.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/contractor-paperwork-pack?code=LAUNCH25" data-goatcounter-click="gumroad-contractor-paperwork-pack">Contractor Paperwork Pack</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/job-bid-tracker?code=LAUNCH25" data-goatcounter-click="gumroad-job-bid-tracker">Job &amp; Bid Tracker</a></div>
+<h2>How to set your shop labor rate</h2>
+<ol><li><strong>Add up monthly overhead.</strong> Rent, utilities, insurance, software, equipment payments, advertising, front-desk pay and anything else that is owed whether or not cars come in.</li>
+<li><strong>Add technician pay.</strong> Use wages plus payroll taxes and benefits for each technician.</li>
+<li><strong>Add the profit you want.</strong> Profit is not what is left over; decide it up front, including your own pay as the owner.</li>
+<li><strong>Divide by billable hours.</strong> A technician paid for 160 hours may bill far fewer: waiting on parts, diagnosis you don't charge for, comebacks and slow days. Use the hours you really bill.</li></ol>
+<h2>How to price a repair job</h2>
+<ol><li><strong>Labor:</strong> hours from a labor guide or your own history, times your labor rate.</li>
+<li><strong>Parts:</strong> your cost plus a markup that covers sourcing, returns, warranty and the time spent ordering.</li>
+<li><strong>Shop supplies:</strong> rags, cleaners, small hardware. Charge a small percent of labor or a flat fee, if your state and your posted terms allow it.</li>
+<li><strong>Sublet and tax:</strong> pass outside work through, and add sales tax where the law says to.</li></ol>
+<h2>Example</h2>
+<p class="example">Overhead $12,000 + 2 technicians at $6,500 ($13,000) + $5,000 profit = $30,000 a month. With 240 billable hours (2 &times; 120), the rate is $30,000 &divide; 240 = <strong>$125 an hour</strong>. A 2.5-hour job with $180 of parts at a 40% markup: labor $312.50 + parts $252.00 + supplies $15.63 = <strong>$580.13</strong>. Examples only.</p>
+<p>Pricing a bigger job with materials and overhead? Use the free <a href="job-price-margin-calculator.html">Job Price &amp; Margin Calculator</a>.</p>
+<p><a href="./">&larr; All free calculators and guides</a></p><h2>Frequently asked questions</h2><h3>How do I calculate an auto repair shop labor rate?</h3><p>Add monthly overhead, technician pay and the profit you want, then divide by the total billable hours your technicians produce in a month. The first calculator above does exactly that.</p><h3>What are billable hours?</h3><p>Hours you actually charge customers for. They are usually fewer than hours paid, because of waiting, unbilled diagnosis, comebacks and slow periods.</p><h3>How much should I mark up parts?</h3><p>Enough to cover the time to source them, returns and warranty work, and to contribute to profit. Many shops use a sliding scale that gives a higher percentage on cheap parts and a lower one on expensive parts. Check your own costs and local competition.</p><h3>What are shop supplies charges?</h3><p>A small fee, often a percent of labor with a cap, that covers consumables like cleaners, rags and fasteners. Check your state&#x27;s rules and show it on the estimate.</p><h3>Should I use book time or actual time?</h3><p>Many shops quote from a published labor guide so customers get a consistent price however long it really takes. Track your actual hours too, so you can see whether your jobs are profitable.</p><h3>How often should I review my labor rate?</h3><p>At least once a year, or whenever your rent, wages, insurance or equipment costs change.</p>
+</main>
+<footer>
+<p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="https://simpleownertools.gumroad.com" data-goatcounter-click="gumroad-store">Simple Owner Tools store</a></p>
+</footer>
+<script src="calc.js"></script><script>var $=function(i){return document.getElementById(i)};
+var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function run(){var a=SOT.shopRate({overhead:$('overhead').value,techs:$('techs').value,techPay:$('techpay').value,profit:$('profit').value,billableHours:$('bill').value});
+$('out1').innerHTML='<tr><td>Monthly money the shop needs</td><td>'+money(a.monthlyNeed)+'</td></tr><tr><td>Billable hours per month</td><td>'+a.hoursAvail.toFixed(0)+'</td></tr><tr class="big"><td>Labor rate needed per hour</td><td>'+money(a.rate)+'</td></tr>';
+var r=SOT.autoJob({hours:$('hours').value,rate:$('rate').value,parts:$('parts').value,markupPct:$('pmark').value,suppliesPct:$('sup').value,sublet:$('sublet').value,taxPct:$('tax').value});
+$('out2').innerHTML='<tr><td>Labor</td><td>'+money(r.labor)+'</td></tr><tr><td>Parts (with markup)</td><td>'+money(r.parts)+'</td></tr><tr><td>Shop supplies</td><td>'+money(r.supplies)+'</td></tr><tr><td>Sublet</td><td>'+money(r.sublet)+'</td></tr><tr><td>Sales tax on parts</td><td>'+money(r.tax)+'</td></tr><tr class="big"><td>Job total</td><td>'+money(r.total)+'</td></tr><tr><td>Profit from parts markup</td><td>'+money(r.partsProfit)+'</td></tr>';}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
+<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
+</body>
+</html>

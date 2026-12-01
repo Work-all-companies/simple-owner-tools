@@ -55,5 +55,84 @@ PASS deposit refund: got 1055.0000, want 1055
 PASS deposit refund zero: got 0.0000, want 0
 PASS deposit tenant owes: got 350.0000, want 350
 PASS 10 and 10 margin: got 17.3554, want 17.355372
+PASS lawn hours: got 1.2500, want 1.25
+PASS lawn price: got 78.0000, want 78
+PASS lawn weekly price: got 70.2000, want 70.2
+PASS lawn season: got 1825.2000, want 1825.2
+PASS lawn per 1000 sqft: got 7.8000, want 7.8
+PASS lawn minimum applied: got 40.0000, want 40
+PASS lawn surcharge: got 120.0000, want 120
+PASS lawn zero speed safe: got 0.0000, want 0
+PASS snow price: got 57.5000, want 57.5
+PASS snow contract visit: got 51.7500, want 51.75
+PASS snow season: got 621.0000, want 621
+PASS snow monthly: got 155.2500, want 155.25
+PASS snow deep + ice melt: got 106.2500, want 106.25
+PASS snow minimum applied: got 35.0000, want 35
+PASS shop monthly need: got 30000.0000, want 30000
+PASS shop hours: got 240.0000, want 240
+PASS shop rate: got 125.0000, want 125
+PASS shop rate zero hours safe: got 0.0000, want 0
+PASS auto labor: got 312.5000, want 312.5
+PASS auto parts: got 252.0000, want 252
+PASS auto supplies: got 15.6250, want 15.625
+PASS auto total: got 580.1250, want 580.125
+PASS auto parts profit: got 72.0000, want 72
+PASS auto sublet + tax: got 700.2850, want 700.285
+PASS tint area: got 10.0000, want 10
+PASS tint billed area: got 12.0000, want 12
+PASS tint film: got 48.0000, want 48
+PASS tint labor: got 40.0000, want 40
+PASS tint cost: got 98.0000, want 98
+PASS tint price: got 196.0000, want 196
+PASS tint profit: got 98.0000, want 98
+PASS tint per sqft: got 19.6000, want 19.6
+PASS tint minimum applied: got 250.0000, want 250
+tint margin 100 error: PASS
+PASS tint removal adds time: got 60.0000, want 60
+PASS clean price: got 190.0000, want 190
+PASS clean recurring: got 171.0000, want 171
+PASS clean month: got 342.0000, want 342
+PASS clean team hours: got 2.5714, want 2.571429
+PASS clean per sqft: got 0.1056, want 0.105556
+PASS clean addon fees: got 55.0000, want 55
+PASS clean with add-ons: got 277.0833, want 277.0833
+PASS clean condition surcharge: got 280.0000, want 280
+PASS clean minimum applied: got 90.0000, want 90
+PASS lawn-mowing-price-calculator.html has calculator + calc.js
+PASS lawn-mowing-price-calculator.html has GoatCounter snippet
+PASS lawn-mowing-price-calculator.html has FAQ + canonical
+PASS lawn-mowing-price-calculator.html every Gumroad link has a click name
+PASS lawn-mowing-price-calculator.html in index and sitemap
+PASS lawn-mowing-price-calculator.html no personal or location mentions
+PASS lawn-mowing-price-calculator.html links no Dec 1 products yet
+PASS snow-removal-price-calculator.html has calculator + calc.js
+PASS snow-removal-price-calculator.html has GoatCounter snippet
+PASS snow-removal-price-calculator.html has FAQ + canonical
+PASS snow-removal-price-calculator.html every Gumroad link has a click name
+PASS snow-removal-price-calculator.html in index and sitemap
+PASS snow-removal-price-calculator.html no personal or location mentions
+PASS snow-removal-price-calculator.html links no Dec 1 products yet
+PASS auto-repair-labor-rate-calculator.html has calculator + calc.js
+PASS auto-repair-labor-rate-calculator.html has GoatCounter snippet
+PASS auto-repair-labor-rate-calculator.html has FAQ + canonical
+PASS auto-repair-labor-rate-calculator.html every Gumroad link has a click name
+PASS auto-repair-labor-rate-calculator.html in index and sitemap
+PASS auto-repair-labor-rate-calculator.html no personal or location mentions
+PASS auto-repair-labor-rate-calculator.html links no Dec 1 products yet
+PASS window-tint-price-calculator.html has calculator + calc.js
+PASS window-tint-price-calculator.html has GoatCounter snippet
+PASS window-tint-price-calculator.html has FAQ + canonical
+PASS window-tint-price-calculator.html every Gumroad link has a click name
+PASS window-tint-price-calculator.html in index and sitemap
+PASS window-tint-price-calculator.html no personal or location mentions
+PASS window-tint-price-calculator.html links no Dec 1 products yet
+PASS house-cleaning-price-calculator.html has calculator + calc.js
+PASS house-cleaning-price-calculator.html has GoatCounter snippet
+PASS house-cleaning-price-calculator.html has FAQ + canonical
+PASS house-cleaning-price-calculator.html every Gumroad link has a click name
+PASS house-cleaning-price-calculator.html in index and sitemap
+PASS house-cleaning-price-calculator.html no personal or location mentions
+PASS house-cleaning-price-calculator.html links no Dec 1 products yet
 
-53 passed, 0 failed
+131 passed, 0 failed
