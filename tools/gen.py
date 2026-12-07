@@ -22,6 +22,9 @@ def launch_filter(doc):
               "document.querySelectorAll('a[href*=\"?code=" + code + "\"]').forEach(function(a){a.href=a.href.replace('?code=" + code + "','')});})();</script>")
     return doc.replace('</body>', expiry + '\n</body>')
 
+# Adds the pin campaign (utm_campaign) to Gumroad click event names, e.g. gumroad-lawn-care-forms-pack@hookA.
+CAMP_JS = '''<script>(function(){var c="";try{c=new URLSearchParams(location.search).get("utm_campaign")||"";if(c){sessionStorage.setItem("sot_c",c)}else{c=sessionStorage.getItem("sot_c")||""}}catch(e){}if(!c)return;c=c.replace(/[^a-z0-9_-]/gi,"").slice(0,40);var f=function(e){var a=e.target&&e.target.closest&&e.target.closest("a[data-goatcounter-click]");if(!a)return;var b=a.getAttribute("data-goatcounter-click").split("@")[0];a.dataset.goatcounterClick=b+"@"+c};document.addEventListener("click",f,true);document.addEventListener("auxclick",f,true)})();</script>'''
+
 def add_goat_clicks(doc):
     """Name outbound Gumroad clicks so GoatCounter can count them per product."""
     def repl(m):
@@ -64,6 +67,7 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://simpleownertools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{CAMP_JS}
 {ld}
 </head>
 <body>

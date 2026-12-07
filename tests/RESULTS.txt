@@ -102,32 +102,42 @@ PASS clean minimum applied: got 90.0000, want 90
 PASS lawn-mowing-price-calculator.html has calculator + calc.js
 PASS lawn-mowing-price-calculator.html has GoatCounter snippet
 PASS lawn-mowing-price-calculator.html has FAQ + canonical
+PASS lawn-mowing-price-calculator.html tags Gumroad clicks with the pin campaign
+PASS lawn-mowing-price-calculator.html tags Gumroad clicks with the pin campaign
 PASS lawn-mowing-price-calculator.html every Gumroad link has a click name
 PASS lawn-mowing-price-calculator.html in index and sitemap
 PASS lawn-mowing-price-calculator.html no personal or location mentions
 PASS snow-removal-price-calculator.html has calculator + calc.js
 PASS snow-removal-price-calculator.html has GoatCounter snippet
 PASS snow-removal-price-calculator.html has FAQ + canonical
+PASS snow-removal-price-calculator.html tags Gumroad clicks with the pin campaign
+PASS snow-removal-price-calculator.html tags Gumroad clicks with the pin campaign
 PASS snow-removal-price-calculator.html every Gumroad link has a click name
 PASS snow-removal-price-calculator.html in index and sitemap
 PASS snow-removal-price-calculator.html no personal or location mentions
 PASS auto-repair-labor-rate-calculator.html has calculator + calc.js
 PASS auto-repair-labor-rate-calculator.html has GoatCounter snippet
 PASS auto-repair-labor-rate-calculator.html has FAQ + canonical
+PASS auto-repair-labor-rate-calculator.html tags Gumroad clicks with the pin campaign
+PASS auto-repair-labor-rate-calculator.html tags Gumroad clicks with the pin campaign
 PASS auto-repair-labor-rate-calculator.html every Gumroad link has a click name
 PASS auto-repair-labor-rate-calculator.html in index and sitemap
 PASS auto-repair-labor-rate-calculator.html no personal or location mentions
 PASS window-tint-price-calculator.html has calculator + calc.js
 PASS window-tint-price-calculator.html has GoatCounter snippet
 PASS window-tint-price-calculator.html has FAQ + canonical
+PASS window-tint-price-calculator.html tags Gumroad clicks with the pin campaign
+PASS window-tint-price-calculator.html tags Gumroad clicks with the pin campaign
 PASS window-tint-price-calculator.html every Gumroad link has a click name
 PASS window-tint-price-calculator.html in index and sitemap
 PASS window-tint-price-calculator.html no personal or location mentions
 PASS house-cleaning-price-calculator.html has calculator + calc.js
 PASS house-cleaning-price-calculator.html has GoatCounter snippet
 PASS house-cleaning-price-calculator.html has FAQ + canonical
+PASS house-cleaning-price-calculator.html tags Gumroad clicks with the pin campaign
+PASS house-cleaning-price-calculator.html tags Gumroad clicks with the pin campaign
 PASS house-cleaning-price-calculator.html every Gumroad link has a click name
 PASS house-cleaning-price-calculator.html in index and sitemap
 PASS house-cleaning-price-calculator.html no personal or location mentions
 
-126 passed, 0 failed
+136 passed, 0 failed

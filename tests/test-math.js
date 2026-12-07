@@ -131,6 +131,8 @@ calcPages.forEach(function (f) {
   ok(f + ' has GoatCounter snippet', h.indexOf('data-goatcounter="https://simpleownertools.goatcounter.com/count"') > 0);
   ok(f + ' has FAQ + canonical', h.indexOf('FAQPage') > 0 && h.indexOf('rel="canonical"') > 0);
   var links = h.match(/<a [^>]*href="https:\/\/simpleownertools\.gumroad\.com[^"]*"[^>]*>/g) || [];
+  ok(f + ' tags Gumroad clicks with the pin campaign', h.indexOf('sot_c') > 0);
+  ok(f + ' tags Gumroad clicks with the pin campaign', h.indexOf('sot_c') > 0);
   ok(f + ' every Gumroad link has a click name', links.length > 0 && links.every(function (a) { return /data-goatcounter-click="gumroad-[a-z0-9-]+"/.test(a); }));
   ok(f + ' in index and sitemap', indexHtml.indexOf('href="' + f + '"') > 0 && sitemap.indexOf('/' + f + '</loc>') > 0);
   ok(f + ' no personal or location mentions', !/brett|atlantic|iowa|keegan/i.test(h));
