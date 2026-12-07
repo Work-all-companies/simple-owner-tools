@@ -37,7 +37,7 @@
 </div></div>
 <div class="card results" aria-live="polite"><table id="out"></table></div>
 <p class="example">The starting numbers are an <strong>example</strong>, not a market price. Replace the mowing speed, hourly rate and minimum with your own.</p>
-<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Quote it, log it, bill it.</strong> The Lawn Care Business Forms Pack has an estimate, visit log, invoice and receipt that add up the totals for you.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/lawn-care-forms-pack?code=LAUNCH25" data-goatcounter-click="gumroad-lawn-care-forms-pack">Lawn Care Forms Pack</a></div>
+<div class="card cta"><strong>Quote it, log it, bill it.</strong> The Lawn Care Business Forms Pack has an estimate, visit log, invoice and receipt that add up the totals for you.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/lawn-care-forms-pack" data-goatcounter-click="gumroad-lawn-care-forms-pack">Lawn Care Forms Pack</a></div>
 <h2>How to price a lawn mowing job</h2>
 <ol><li><strong>Measure the lawn.</strong> Use a free satellite map or a measuring wheel to get the mowable square feet. Leave out the house, driveway and beds. One acre is 43,560 sq ft.</li>
 <li><strong>Time your own mowing speed.</strong> Mow a measured patch with a stopwatch. Divide square feet by hours to get sq ft per hour. A wide deck on open grass is much faster than a push mower around trees.</li>
@@ -61,6 +61,5 @@ var money=function(n){return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US'
 function run(){var r=SOT.lawnPrice({sqft:$('sqft').value,sqftPerHour:$('sph').value,trimMin:$('trim').value,cleanupMin:$('cleanup').value,travelMin:$('travel').value,rate:$('rate').value,fuel:$('fuel').value,surchargePct:$('sur').value,minimum:$('min').value,discountPct:$('disc').value,visits:$('visits').value});
 $('out').innerHTML='<tr><td>Mowing time</td><td>'+r.mowHours.toFixed(2)+' hours</td></tr><tr><td>Total time on the job</td><td>'+r.hours.toFixed(2)+' hours</td></tr><tr class="big"><td>Price per visit (one-time)</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Weekly customer price per visit</td><td>'+money(r.recurring)+'</td></tr><tr><td>Season total at the weekly price</td><td>'+money(r.season)+'</td></tr><tr><td>Price per 1,000 sq ft</td><td>'+money(r.per1000)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>

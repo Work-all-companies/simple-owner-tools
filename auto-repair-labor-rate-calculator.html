@@ -41,7 +41,7 @@
 </div></div>
 <div class="card results" aria-live="polite"><table id="out2"></table></div>
 <p class="example">All starting numbers are <strong>examples</strong>, not shop averages. Enter your own costs; your area and your shop will be different.</p>
-<div class="card cta"><p class="launch"><strong>Launch week:</strong> 25% off with code LAUNCH25, through Dec 7</p><strong>Write it up properly.</strong> The Contractor Paperwork Pack has an estimate, work order, change order, invoice and receipt that add up the totals for you, and they suit repair and service shops.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/contractor-paperwork-pack?code=LAUNCH25" data-goatcounter-click="gumroad-contractor-paperwork-pack">Contractor Paperwork Pack</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/auto-repair-forms-pack?code=LAUNCH25" data-goatcounter-click="gumroad-auto-repair-forms-pack">Auto Repair Forms Pack</a></div>
+<div class="card cta"><strong>Write it up properly.</strong> The Contractor Paperwork Pack has an estimate, work order, change order, invoice and receipt that add up the totals for you, and they suit repair and service shops.<br><a class="btn" href="https://simpleownertools.gumroad.com/l/contractor-paperwork-pack" data-goatcounter-click="gumroad-contractor-paperwork-pack">Contractor Paperwork Pack</a><a class="btn alt" href="https://simpleownertools.gumroad.com/l/auto-repair-forms-pack" data-goatcounter-click="gumroad-auto-repair-forms-pack">Auto Repair Forms Pack</a></div>
 <h2>How to set your shop labor rate</h2>
 <ol><li><strong>Add up monthly overhead.</strong> Rent, utilities, insurance, software, equipment payments, advertising, front-desk pay and anything else that is owed whether or not cars come in.</li>
 <li><strong>Add technician pay.</strong> Use wages plus payroll taxes and benefits for each technician.</li>
@@ -68,6 +68,5 @@ $('out1').innerHTML='<tr><td>Monthly money the shop needs</td><td>'+money(a.mont
 var r=SOT.autoJob({hours:$('hours').value,rate:$('rate').value,parts:$('parts').value,markupPct:$('pmark').value,suppliesPct:$('sup').value,sublet:$('sublet').value,taxPct:$('tax').value});
 $('out2').innerHTML='<tr><td>Labor</td><td>'+money(r.labor)+'</td></tr><tr><td>Parts (with markup)</td><td>'+money(r.parts)+'</td></tr><tr><td>Shop supplies</td><td>'+money(r.supplies)+'</td></tr><tr><td>Sublet</td><td>'+money(r.sublet)+'</td></tr><tr><td>Sales tax on parts</td><td>'+money(r.tax)+'</td></tr><tr class="big"><td>Job total</td><td>'+money(r.total)+'</td></tr><tr><td>Profit from parts markup</td><td>'+money(r.partsProfit)+'</td></tr>';}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();</script>
-<script>(function(){if(Date.now()<Date.parse('2026-12-08T07:59:00Z'))return;document.querySelectorAll('.launch').forEach(function(e){e.remove()});document.querySelectorAll('a[href*="?code=LAUNCH25"]').forEach(function(a){a.href=a.href.replace('?code=LAUNCH25','')});})();</script>
 </body>
 </html>
