@@ -138,5 +138,21 @@ calcPages.forEach(function (f) {
   ok(f + ' no personal or location mentions', !/brett|atlantic|iowa|keegan/i.test(h));
   if (!cfg.dec1_products_live) ok(f + ' links no Dec 1 products yet', !/auto-repair-forms-pack|cleaning-business-forms-pack|job-bid-tracker-pro|price-jobs-to-profit|custom-spreadsheet-build/.test(h));
 });
+// ---- Holiday party-game pages: wired up, link the paid pack, give away only ONE sample game ----
+[['christmas-party-games-printable.html','oinjga',[/ANSWER KEY/i.source,'Ebenezer','Tchaikovsky','MISTLETOE','Something on a tree','favorite Christmas treat']],
+ ['new-years-eve-party-games-printable.html','ohlrwz',['Stack 10 plastic cups','Unwrap a candy','Something I will learn','A New Year\'s resolution']]].forEach(function (x) {
+  var f = x[0], h = fs.readFileSync(path.join(root, f), 'utf8');
+  ok(f + ' has GoatCounter snippet', h.indexOf('data-goatcounter="https://simpleownertools.goatcounter.com/count"') > 0);
+  ok(f + ' has FAQ + canonical', h.indexOf('FAQPage') > 0 && h.indexOf('rel="canonical"') > 0);
+  ok(f + ' tags Gumroad clicks with the pin campaign', h.indexOf('sot_c') > 0);
+  var links = h.match(/<a [^>]*href="https:\/\/simpleownertools\.gumroad\.com[^"]*"[^>]*>/g) || [];
+  ok(f + ' every Gumroad link has a click name', links.length > 0 && links.every(function (a) { return /data-goatcounter-click="gumroad-[a-z0-9-]+"/.test(a); }));
+  ok(f + ' links the paid pack with a click name', h.indexOf('/l/' + x[1] + '" data-goatcounter-click="gumroad-' + x[1] + '"') > 0);
+  ok(f + ' shows the $6.99 price', h.indexOf('$6.99') > 0);
+  ok(f + ' does not copy other pack games (paid content)', x[2].slice(1).every(function (t) { return h.indexOf(t) < 0; }));
+  ok(f + ' in index and sitemap', indexHtml.indexOf('href="' + f + '"') > 0 && sitemap.indexOf('/' + f + '</loc>') > 0);
+  ok(f + ' no personal or location mentions', !/brett|atlantic|iowa|keegan/i.test(h));
+  ok(f + ' preview image exists', fs.existsSync(path.join(root, 'img', f.replace('-printable.html', '-whats-inside.jpg'))));
+});
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

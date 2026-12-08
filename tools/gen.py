@@ -277,6 +277,8 @@ for src, out, title, desc, calc_box, cta in GUIDES:
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides2.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calcpages.py')).read())
+LASTMOD = {"monthly-budget-calculator.html": "2026-12-07"}
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'partypages.py')).read())
 
 # ---------- Index ----------
 idx_body = f'''
@@ -289,6 +291,9 @@ idx_body = f'''
 <h2 id="pricing">How Much to Charge: Pricing Calculators</h2>
 <ul class="tools">
 ''' + "".join(f'<li class="card"><h3 style="margin-top:0"><a href="{c[0]}">{html.escape(c[3])}</a></h3>{html.escape(c[4])}</li>\n' for c in CALC_PAGES) + f'''</ul>
+<h2 id="party">Holiday Party Games</h2>
+<ul class="tools">
+''' + "".join(f'<li class="card"><h3 style="margin-top:0"><a href="{c[0]}">{html.escape(c[3])}</a></h3>{html.escape(c[4])}</li>\n' for c in PARTY_PAGES) + f'''</ul>
 <h2 id="guides">Guides</h2>
 <ul class="tools">
 <li class="card"><h3 style="margin-top:0"><a href="track-rental-income-excel.html">How to track rental income and expenses in a simple spreadsheet</a></h3>A few minutes a month: rent received, expenses and cash flow by property.</li>
@@ -306,9 +311,9 @@ page("index.html","Free Calculators for Landlords & Contractors | Simple Owner T
  "Free, simple calculators for small business owners: contractor job price and margin, rental property cash flow, and prorated rent. No sign-up, no ads.",
  "Free Calculators for Landlords & Contractors", idx_body)
 
-pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES] + [g[0] for g in NEW_GUIDES] + [c[0] for c in CALC_PAGES]
+pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES] + [g[0] for g in NEW_GUIDES] + [c[0] for c in CALC_PAGES] + [c[0] for c in PARTY_PAGES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f'  <url><loc>{BASE}{p}</loc><lastmod>2026-11-30</lastmod></url>\n' for p in pages) + '</urlset>\n'
+    f'  <url><loc>{BASE}{p}</loc><lastmod>{LASTMOD.get(p, "2026-11-30")}</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(os.path.join(OUT,".nojekyll"),"w").write("")

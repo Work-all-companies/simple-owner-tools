@@ -139,5 +139,25 @@ PASS house-cleaning-price-calculator.html tags Gumroad clicks with the pin campa
 PASS house-cleaning-price-calculator.html every Gumroad link has a click name
 PASS house-cleaning-price-calculator.html in index and sitemap
 PASS house-cleaning-price-calculator.html no personal or location mentions
+PASS christmas-party-games-printable.html has GoatCounter snippet
+PASS christmas-party-games-printable.html has FAQ + canonical
+PASS christmas-party-games-printable.html tags Gumroad clicks with the pin campaign
+PASS christmas-party-games-printable.html every Gumroad link has a click name
+PASS christmas-party-games-printable.html links the paid pack with a click name
+PASS christmas-party-games-printable.html shows the $6.99 price
+PASS christmas-party-games-printable.html does not copy other pack games (paid content)
+PASS christmas-party-games-printable.html in index and sitemap
+PASS christmas-party-games-printable.html no personal or location mentions
+PASS christmas-party-games-printable.html preview image exists
+PASS new-years-eve-party-games-printable.html has GoatCounter snippet
+PASS new-years-eve-party-games-printable.html has FAQ + canonical
+PASS new-years-eve-party-games-printable.html tags Gumroad clicks with the pin campaign
+PASS new-years-eve-party-games-printable.html every Gumroad link has a click name
+PASS new-years-eve-party-games-printable.html links the paid pack with a click name
+PASS new-years-eve-party-games-printable.html shows the $6.99 price
+PASS new-years-eve-party-games-printable.html does not copy other pack games (paid content)
+PASS new-years-eve-party-games-printable.html in index and sitemap
+PASS new-years-eve-party-games-printable.html no personal or location mentions
+PASS new-years-eve-party-games-printable.html preview image exists
 
-136 passed, 0 failed
+156 passed, 0 failed
