@@ -265,3 +265,66 @@ var r=SOT.cleaningPrice({sqft:$('sqft').value,sqftPerHour:$('speed').value,clean
 $('out').innerHTML='<tr><td>Cleaner-hours (all cleaners)</td><td>'+r.totalCleanerHours.toFixed(2)+' hours</td></tr><tr><td>Time on site with your team</td><td>'+r.teamHours.toFixed(2)+' hours</td></tr><tr><td>Labor</td><td>'+money(r.labor)+'</td></tr><tr><td>Add-on fees</td><td>'+money(r.addOnFees)+'</td></tr><tr class="big"><td>Price per visit (first clean)</td><td>'+money(r.price)+'</td></tr><tr class="big"><td>Recurring price per visit</td><td>'+money(r.recurring)+'</td></tr><tr><td>Monthly total at the recurring price</td><td>'+money(r.month)+'</td></tr><tr><td>Price per sq ft</td><td>'+money(r.perSqft)+'</td></tr>'+(r.minApplied?'<tr><td colspan="2">Your minimum charge was used.</td></tr>':'');}
 document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();'''
 calc_page(out,"House Cleaning Price Calculator (Free) | Simple Owner Tools",desc,h1,"Price a house clean from size, cleaning speed, team size, supplies and add-ons, with a recurring discount and monthly total.",body,faqs,js)
+
+# ---------- New Year personal line: free monthly budget calculator (added Dec 7, 2026) ----------
+# Product links appear only when site_config.json has "newyear_products_live": true (set it after the Gumroad products are published and slugs are known).
+out = "monthly-budget-calculator.html"
+h1 = "Monthly Budget Calculator: Money In, Money Out and What's Left Over"
+desc = "Free monthly budget calculator. Enter your take-home income and your monthly spending by category to see what's left over, your savings rate and your yearly totals."
+NY_LIVE = CFG.get("newyear_products_live", False)
+ny = CFG.get("newyear_slugs", {})
+def ny_link(key, text):
+    slug = ny.get(key, "")
+    if NY_LIVE and slug and "TBD" not in slug:
+        return f'<a class="btn" href="{L(slug)}" data-goatcounter-click="gumroad-{slug}">{text}</a>'
+    return ""
+ny_buttons = " ".join(x for x in [
+    ny_link("budget", "2027 Monthly Budget Spreadsheet"),
+    ny_link("savings", "Savings Challenge Tracker"),
+    ny_link("sinking", "Sinking Funds Tracker"),
+    ny_link("bundle", "New Year Money Bundle")] if x)
+ny_cta = (f'<div class="card cta"><strong>Want to track it month by month for the whole year?</strong> The 2027 Monthly Budget Spreadsheet compares planned vs actual for January to December, and the New Year Money Bundle adds a savings challenge tracker, a sinking funds tracker and a debt payoff planner.<br>{ny_buttons}</div>' if ny_buttons else "")
+body = f'''{TAG.replace('Guide','Free calculator')}
+<div class="card answer"><strong>Quick answer:</strong> <strong>left over = money in &minus; money out</strong>. Count your take-home pay (after taxes) and everything you plan to spend and save, including savings and debt payments. The calculator below does the math as you type.</div>
+<div class="card"><h2 style="margin-top:0">Monthly budget calculator</h2><div class="grid">
+{field("inc","Money in each month (take-home) $","4000","(paychecks after taxes, plus other income)")}
+{field("housing","Housing $","1400","(rent or mortgage, renters or home insurance)")}
+{field("util","Bills and utilities $","300","(power, water, phone, internet)")}
+{field("food","Food $","600","(groceries and eating out)")}
+{field("trans","Transportation $","400","(car payment, gas, insurance, repairs)")}
+{field("health","Health $","150")}
+{field("debt","Debt payments $","250","(credit cards, student loans)")}
+{field("save","Savings and sinking funds $","300")}
+{field("fun","Fun and personal $","200")}
+{field("other","Other $","100")}
+</div></div>
+<div class="card results" aria-live="polite"><table id="out"></table></div>
+<p class="example">The starting numbers are an <strong>example</strong>. Replace them with your own.</p>
+{ny_cta}
+<h2>How to make a monthly budget</h2>
+<ol><li><strong>Start with take-home pay.</strong> Use what lands in your account after taxes and deductions.</li>
+<li><strong>List your spending by category.</strong> Housing, bills, food, transportation, health, debt, fun and other.</li>
+<li><strong>Give savings a line.</strong> Treat savings and sinking funds like a bill, so "left over" is money you haven't planned yet.</li>
+<li><strong>Compare at the end of the month.</strong> Write down what you actually spent and compare it with the plan.</li></ol>
+{BACK}'''
+faqs = [
+ ("How do I calculate what's left over each month?", "Add up all your take-home income for the month, add up all your spending and savings, and subtract. If the result is negative, you're planning to spend more than comes in."),
+ ("What is a savings rate?", "Savings divided by money in. If you save $300 of $4,000, your savings rate is 7.5%. The calculator counts the Savings and sinking funds line."),
+ ("Should I use gross or take-home pay?", "Take-home pay, because that's the money you can actually spend or save."),
+]
+js = r'''
+var num=function(v){var n=parseFloat(v);return isFinite(n)?n:0};
+function run(){
+  var inc=num($('inc').value);
+  var ids=['housing','util','food','trans','health','debt','save','fun','other'];
+  var out=0; ids.forEach(function(i){out+=num($(i).value)});
+  var left=inc-out;
+  var rows=[['Total money out each month',money(out)],['Left over each month',money(left)],
+            ['Money in per year',money(inc*12)],['Money out per year',money(out*12)],['Left over per year',money(left*12)]];
+  if(inc>0){rows.push(['Savings rate (savings line &divide; money in)',(num($('save').value)/inc*100).toFixed(1)+'%'])}
+  var h='';rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><strong>'+r[1]+'</strong></td></tr>'});
+  $('out').innerHTML=h;
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',run)});run();'''
+calc_page(out, "Monthly Budget Calculator (Free) | Simple Owner Tools", desc, h1,
+          "Money in, money out, what's left over and your savings rate, for the month and the year.", body, faqs, js)
