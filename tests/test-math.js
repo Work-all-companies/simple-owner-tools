@@ -154,5 +154,19 @@ calcPages.forEach(function (f) {
   ok(f + ' no personal or location mentions', !/brett|atlantic|iowa|keegan/i.test(h));
   ok(f + ' preview image exists', fs.existsSync(path.join(root, 'img', f.replace('-printable.html', '-whats-inside.jpg'))));
 });
+// ---- Privacy policy: public page for the Pinterest developer app URL ----
+var privacy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+ok('privacy policy linked from the homepage footer', /<footer>[\s\S]*href="privacy\.html">Privacy Policy<\/a>/.test(indexHtml));
+ok('privacy policy in sitemap', sitemap.indexOf('/privacy.html</loc>') > 0 && sitemap.indexOf('<lastmod>2026-12-21</lastmod>') > 0);
+ok('privacy policy uses the site header, footer, and stylesheet', privacy.indexOf('<header class="site">') > 0 && privacy.indexOf('<footer>') > 0 && privacy.indexOf('href="style.css"') > 0);
+ok('privacy policy states browser-only tools, GoatCounter, Gumroad, and own-account Pinterest',
+  /run in your browser/.test(privacy) && /do not require an account/.test(privacy) &&
+  /GoatCounter/.test(privacy) && /cookie-free/.test(privacy) &&
+  /simpleownertools\.gumroad\.com/.test(privacy) && /Gumroad's privacy policy/.test(privacy) &&
+  /@simpleownertools/.test(privacy) && /does not collect, store, or share third-party Pinterest user data/.test(privacy));
+ok('privacy policy has the contact email and effective date', privacy.indexOf('mailto:brettkeegan0-3rd5gx@mail.grokbot.com') > 0 && privacy.indexOf('Effective December 21, 2026') > 0);
+ok('privacy policy local links resolve', ['style.css','index.html','job-price-margin-calculator.html','rental-cash-flow-calculator.html','prorated-rent-calculator.html'].every(function (f) {
+  return fs.existsSync(path.join(root, f));
+}));
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
