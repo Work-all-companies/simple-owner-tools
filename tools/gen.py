@@ -52,6 +52,8 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
         body = body + faq_html
     url = BASE + ("" if fname=="index.html" else fname)
     js = '<script src="calc.js"></script><script>' + script + '</script>' if script else ""
+    # Homepage only. privacy.html is hand-written and is not passed through page().
+    privacy_link = ' &middot; <a href="privacy.html">Privacy Policy</a>' if fname == "index.html" else ""
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -79,7 +81,7 @@ def page(fname, title, desc, h1, body, faqs=None, script="", extra_ld=None):
 </main>
 <footer>
 <p>These free calculators give estimates only. They are not financial, tax, or legal advice. Check local laws and your lease, and talk to a qualified professional before making decisions.</p>
-<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="{STORE}">Simple Owner Tools store</a></p>
+<p>No ads, no cookies. A privacy-friendly counter records page views and store-link clicks; numbers you type stay in your browser. &middot; <a href="{STORE}">Simple Owner Tools store</a>{privacy_link}</p>
 </footer>
 {js}
 </body>
@@ -277,7 +279,7 @@ for src, out, title, desc, calc_box, cta in GUIDES:
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides2.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calcpages.py')).read())
-LASTMOD = {"monthly-budget-calculator.html": "2026-12-07"}
+LASTMOD = {"monthly-budget-calculator.html": "2026-12-07", "": "2026-12-21", "privacy.html": "2026-12-21"}
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'partypages.py')).read())
 
 # ---------- Index ----------
@@ -311,7 +313,7 @@ page("index.html","Free Calculators for Landlords & Contractors | Simple Owner T
  "Free, simple calculators for small business owners: contractor job price and margin, rental property cash flow, and prorated rent. No sign-up, no ads.",
  "Free Calculators for Landlords & Contractors", idx_body)
 
-pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES] + [g[0] for g in NEW_GUIDES] + [c[0] for c in CALC_PAGES] + [c[0] for c in PARTY_PAGES]
+pages = ["","job-price-margin-calculator.html","rental-cash-flow-calculator.html","prorated-rent-calculator.html"] + [g[1] for g in GUIDES] + [g[0] for g in NEW_GUIDES] + [c[0] for c in CALC_PAGES] + [c[0] for c in PARTY_PAGES] + ["privacy.html"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f'  <url><loc>{BASE}{p}</loc><lastmod>{LASTMOD.get(p, "2026-11-30")}</lastmod></url>\n' for p in pages) + '</urlset>\n'
 open(os.path.join(OUT,"sitemap.xml"),"w").write(sm)
